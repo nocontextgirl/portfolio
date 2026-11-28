@@ -1,0 +1,1652 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruna Coelho | Community Manager & Social Listening</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Crisp Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tone.js for Real Built-In Ambient / Lo-Fi Music Synthesizer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'burgundy-void': '#140407',
+            'burgundy-deep': '#1E060B',
+            'burgundy-card': '#2C0A11',
+            'burgundy-elevated': '#3D101A',
+            'wine-accent': '#681928',
+            'blush-primary': '#E5B8B7',
+            'blush-light': '#F4DCD9',
+            'blush-muted': '#B58989',
+            'cream-text': '#FAF2F1',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -15px rgba(10, 2, 4, 0.75)',
+            'glow-blush': '0 0 25px rgba(229, 184, 183, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #140407;
+      color: #FAF2F1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140407;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A1420;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5B8B7;
+    }
+
+    /* Subtle noise / grain texture overlay */
+    .bg-grain {
+      background-image: radial-gradient(rgba(229, 184, 183, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Equalizer bar animation for the music player */
+    @keyframes eqBar1 {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    @keyframes eqBar2 {
+      0%, 100% { height: 18px; }
+      40% { height: 5px; }
+      80% { height: 24px; }
+    }
+    @keyframes eqBar3 {
+      0%, 100% { height: 10px; }
+      60% { height: 20px; }
+    }
+    @keyframes eqBar4 {
+      0%, 100% { height: 20px; }
+      30% { height: 8px; }
+      70% { height: 16px; }
+    }
+
+    .playing .eq-1 { animation: eqBar1 0.85s ease-in-out infinite; }
+    .playing .eq-2 { animation: eqBar2 0.65s ease-in-out infinite; }
+    .playing .eq-3 { animation: eqBar3 0.95s ease-in-out infinite; }
+    .playing .eq-4 { animation: eqBar4 0.75s ease-in-out infinite; }
+
+    /* Vinyl spin animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 10s linear infinite;
+      animation-play-state: paused;
+    }
+    .playing .vinyl-spin {
+      animation-play-state: running;
+    }
+
+    /* Phone Mockup Frame */
+    .phone-frame {
+      border: 6px solid #120406;
+      border-radius: 2rem;
+      box-shadow: 0 22px 45px -10px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(229, 184, 183, 0.18);
+      background: #1B060A;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-notch {
+      width: 68px;
+      height: 14px;
+      background: #0D0204;
+      border-radius: 999px;
+      margin: 8px auto 10px auto;
+    }
+
+    /* Pill tag hover */
+    .specialty-pill {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .specialty-pill:hover {
+      transform: translateY(-2px);
+      background-color: #681928;
+      border-color: #E5B8B7;
+    }
+  </style>
+</head>
+<body class="bg-burgundy-void bg-grain text-cream-text antialiased selection:bg-blush-primary selection:text-burgundy-void">
+
+  <!-- Toast Notification (Substitutes alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-burgundy-elevated border border-blush-primary/40 text-cream-text px-5 py-3.5 rounded-2xl shadow-editorial flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-blush-primary animate-pulse"></span>
+      <span id="toast-msg" class="text-sm font-medium">Copiado com sucesso!</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-8">
+
+    <!-- =========================================================
+         1. HEADER & HERO EDITORIAL CARD (Aparência 1 + Cores 2)
+    ========================================================== -->
+    <header id="inicio" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-editorial relative overflow-hidden">
+      <!-- Ambient Wine Radial Glow -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-wine-accent/35 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-20 w-80 h-80 bg-wine-accent/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top Navigation Bar -->
+      <nav class="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-blush-primary/15">
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <span class="w-8 h-8 rounded-full bg-wine-accent border border-blush-primary/40 flex items-center justify-center font-serif italic text-blush-light text-lg group-hover:scale-105 transition">B</span>
+          <span class="text-xs tracking-[0.25em] uppercase text-blush-primary font-semibold">Bruna Coelho</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-4 sm:gap-7 text-xs tracking-[0.18em] uppercase text-blush-light/85 font-medium">
+          <a href="#quem-sou-eu" class="hover:text-blush-primary transition py-1">Quem Sou Eu</a>
+          <a href="#resumo" class="hover:text-blush-primary transition py-1">Breve Resumo</a>
+          <a href="#servicos" class="hover:text-blush-primary transition py-1">Serviços</a>
+          <a href="#trabalhos" class="hover:text-blush-primary transition py-1">Trabalhos</a>
+          <a href="#contato" class="px-4 py-2 rounded-full bg-blush-primary text-burgundy-void font-semibold hover:bg-blush-light transition">
+            Vamos Conversar
+          </a>
+        </div>
+      </nav>
+
+      <!-- Hero Content Grid -->
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Typography Block (Editorial Layout like Image 1 & 2) -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-blush-primary text-xs tracking-[0.2em] uppercase">
+            <i class="fa-solid fa-sparkles text-[10px]"></i>
+            <span>4+ Anos de Experiência • Operações Globo</span>
+          </div>
+
+          <div class="space-y-1">
+            <p class="font-serif italic text-3xl sm:text-4xl lg:text-5xl text-blush-light/90 tracking-wide">
+              Bruna Coelho’s
+            </p>
+            <h1 class="font-sans font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-blush-primary uppercase leading-[0.95]">
+              PORTFÓLIO
+            </h1>
+            <p class="font-serif text-xl sm:text-2xl tracking-[0.18em] text-cream-text/90 uppercase pt-2">
+              COMMUNITY MANAGER <span class="text-blush-primary">&</span> SOCIAL LISTENING
+            </p>
+          </div>
+
+          <!-- Quick Contact & Location Strip (Inspired by Image 1 Hero Sub-bar) -->
+          <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-blush-muted">
+            <a href="tel:+5515997418070" class="hover:text-blush-light transition flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-blush-primary"></i> (15) 99741-8070
+            </a>
+            <a href="mailto:b.coelhox@outlook.com" class="hover:text-blush-light transition flex items-center gap-2">
+              <i class="fa-regular fa-envelope text-blush-primary"></i> b.coelhox@outlook.com
+            </a>
+            <a href="https://linkedin.com/in/itscoelho" target="_blank" rel="noopener noreferrer" class="hover:text-blush-light transition flex items-center gap-2">
+              <i class="fa-brands fa-linkedin-in text-blush-primary"></i> linkedin.com/in/itscoelho
+            </a>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#trabalhos" class="px-7 py-3.5 rounded-full bg-blush-primary text-burgundy-void font-semibold text-xs tracking-[0.18em] uppercase hover:bg-blush-light transition shadow-glow-blush flex items-center gap-2.5">
+              <span>Explorar Cases</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#quem-sou-eu" class="px-6 py-3.5 rounded-full bg-burgundy-card border border-blush-primary/30 text-blush-light font-medium text-xs tracking-[0.18em] uppercase hover:border-blush-primary transition">
+              Sobre Mim + Player
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Portrait Card (Styled with Editorial Framing & Upload Option) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm">
+            <!-- Decorative Circular Stamp (Inspired by Image 2) -->
+            <div class="hidden sm:flex absolute -top-5 -right-5 z-20 w-24 h-24 rounded-full bg-burgundy-elevated border border-blush-primary/40 items-center justify-center text-center p-2 shadow-editorial">
+              <div class="text-[9px] uppercase tracking-[0.16em] text-blush-primary leading-tight font-semibold">
+                Tom de Voz<br/>• Dados •<br/>Comunidade
+              </div>
+            </div>
+
+            <!-- Main Portrait Container -->
+            <div class="rounded-[2rem] overflow-hidden border-2 border-blush-primary/30 bg-gradient-to-b from-wine-accent/60 to-burgundy-card p-3 shadow-editorial relative group">
+              <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-burgundy-void">
+                <!-- Portrait SVG / High-End Editorial Representation + Custom Photo Uploader -->
+                <img 
+                  id="profile-photo"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                  alt="Bruna Coelho - Community Manager"
+                  onerror="this.src='https://placehold.co/600x750/2C0A11/E5B8B7?text=Bruna+Coelho'"
+                  class="w-full h-full object-cover object-center filter contrast-105 brightness-95 group-hover:scale-105 transition duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-burgundy-void via-transparent to-transparent opacity-80"></div>
+
+                <!-- Overlay Caption -->
+                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-blush-primary block">Atendimento & Dados</span>
+                    <p class="font-serif italic text-xl text-cream-text">Bruna Coelho</p>
+                  </div>
+                  <label for="upload-avatar" title="Trocar foto de perfil" class="cursor-pointer px-3 py-1.5 rounded-full bg-burgundy-void/85 backdrop-blur-md border border-blush-primary/40 text-[11px] text-blush-light hover:bg-blush-primary hover:text-burgundy-void transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Foto</span>
+                  </label>
+                  <input type="file" id="upload-avatar" accept="image/*" class="hidden" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trusted / Highlights Strip (Inspired by Image 1 Brand Bar) -->
+      <div class="relative z-10 mt-10 pt-6 border-t border-blush-primary/15">
+        <p class="text-center text-[11px] uppercase tracking-[0.25em] text-blush-muted mb-4">
+          Destaques da Trajetória & Ferramentas
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+          <div class="bg-burgundy-card/90 border border-blush-primary/15 rounded-2xl py-3 px-4 text-center">
+            <span class="font-serif italic text-lg text-blush-primary block">Produtos Globo</span>
+            <span class="text-[10px] uppercase tracking-wider text-blush-muted">Operação Alto Volume</span>
+          </div>
+          <div class="bg-burgundy-card/90 border border-blush-primary/15 rounded-2xl py-3 px-4 text-center">
+            <span class="font-serif italic text-lg text-blush-primary block">Sprinklr</span>
+            <span class="text-[10px] uppercase tracking-wider text-blush-muted">Social Listening</span>
+          </div>
+          <div class="bg-burgundy-card/90 border border-blush-primary/15 rounded-2xl py-3 px-4 text-center">
+            <span class="font-serif italic text-lg text-blush-primary block">Buzzmonitor</span>
+            <span class="text-[10px] uppercase tracking-wider text-blush-muted">Monitoramento</span>
+          </div>
+          <div class="bg-burgundy-card/90 border border-blush-primary/15 rounded-2xl py-3 px-4 text-center">
+            <span class="font-serif italic text-lg text-blush-primary block">2 Minutos</span>
+            <span class="text-[10px] uppercase tracking-wider text-blush-muted">Tempo Médio Resposta</span>
+          </div>
+          <div class="bg-burgundy-card/90 border border-blush-primary/15 rounded-2xl py-3 px-4 text-center">
+            <span class="font-serif italic text-lg text-blush-primary block">Meta Certified</span>
+            <span class="text-[10px] uppercase tracking-wider text-blush-muted">Moderação 2026</span>
+          </div>
+          <div class="bg-burgundy-card/90 border border-blush-primary/15 rounded-2xl py-3 px-4 text-center">
+            <span class="font-serif italic text-lg text-blush-primary block">Prêmios</span>
+            <span class="text-[10px] uppercase tracking-wider text-blush-muted">Consumidor Moderno</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         2. QUEM SOU EU + TOCADOR DE MÚSICA (Área Sobre)
+    ========================================================== -->
+    <section id="quem-sou-eu" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Card: Quem Sou Eu (Editorial Bio + Metrics) -->
+      <div class="lg:col-span-7 bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial flex flex-col justify-between space-y-8">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="h-[1px] w-10 bg-blush-primary"></span>
+            <span class="text-xs uppercase tracking-[0.25em] text-blush-primary font-semibold">Sobre Mim</span>
+          </div>
+          
+          <h2 class="font-serif text-4xl sm:text-5xl text-cream-text leading-tight">
+            Quem <span class="italic text-blush-primary">sou eu?</span>
+          </h2>
+
+          <p class="text-blush-light/90 text-base sm:text-lg leading-relaxed font-light pt-2">
+            Prazer, sou a <strong class="font-semibold text-blush-primary">Bruna Coelho</strong> e atuo há mais de 4 anos com atendimento digital em redes sociais para <strong class="font-semibold text-cream-text">marcas Globo</strong>, em operações de altíssimo volume.
+          </p>
+          <p class="text-blush-light/85 text-base leading-relaxed font-light">
+            Minha missão é transformar reclamação em boa conversa e dados em decisão: respondo no tom de voz de cada marca, cuido de casos sensíveis e crises e monitoro o que o público fala para apoiar as áreas de produto e conteúdo.
+          </p>
+        </div>
+
+        <!-- 3 Pillar Cards (Inspired by Image 2 About Me Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="bg-burgundy-card border border-blush-primary/15 rounded-2xl p-5 hover:border-blush-primary/40 transition">
+            <i class="fa-solid fa-bolt text-blush-primary text-lg mb-3 block"></i>
+            <span class="font-serif text-3xl text-blush-light font-semibold block">4+ Anos</span>
+            <span class="text-xs uppercase tracking-wider text-blush-primary block mt-1">Atendimento Digital</span>
+            <p class="text-xs text-blush-muted mt-2 leading-relaxed">Operações de altíssimo volume e picos de audiência ao vivo.</p>
+          </div>
+
+          <div class="bg-burgundy-card border border-blush-primary/15 rounded-2xl p-5 hover:border-blush-primary/40 transition">
+            <i class="fa-regular fa-clock text-blush-primary text-lg mb-3 block"></i>
+            <span class="font-serif text-3xl text-blush-light font-semibold block">~2 min</span>
+            <span class="text-xs uppercase tracking-wider text-blush-primary block mt-1">Tempo de Resposta</span>
+            <p class="text-xs text-blush-muted mt-2 leading-relaxed">Agilidade com empatia no Instagram, X, Facebook, TikTok e YouTube.</p>
+          </div>
+
+          <div class="bg-burgundy-card border border-blush-primary/15 rounded-2xl p-5 hover:border-blush-primary/40 transition">
+            <i class="fa-solid fa-award text-blush-primary text-lg mb-3 block"></i>
+            <span class="font-serif text-3xl text-blush-light font-semibold block">2x Prêmios</span>
+            <span class="text-xs uppercase tracking-wider text-blush-primary block mt-1">Excelência CX</span>
+            <p class="text-xs text-blush-muted mt-2 leading-relaxed">Consumidor Moderno e Smart Customer (2022 e 2023).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: TOCADOR DE MÚSICA NA ÁREA SOBRE -->
+      <div id="music-player-card" class="lg:col-span-5 bg-gradient-to-br from-burgundy-card via-burgundy-deep to-wine-accent/40 border border-blush-primary/25 rounded-[2rem] p-7 sm:p-9 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+        <!-- Subtle Decorative Glow -->
+        <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-blush-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- Player Header -->
+        <div class="flex items-center justify-between gap-2 relative z-10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-blush-primary"></span>
+            <span class="text-xs uppercase tracking-[0.22em] text-blush-primary font-semibold">Vibe & Trilha Sonora</span>
+          </div>
+
+          <!-- Animated Equalizer -->
+          <div class="flex items-end gap-1 h-6 px-2.5 py-1 rounded-full bg-burgundy-void/60 border border-blush-primary/15">
+            <span class="eq-1 w-1 h-2 bg-blush-primary rounded-full"></span>
+            <span class="eq-2 w-1 h-4 bg-blush-light rounded-full"></span>
+            <span class="eq-3 w-1 h-2.5 bg-blush-primary rounded-full"></span>
+            <span class="eq-4 w-1 h-3.5 bg-blush-light rounded-full"></span>
+          </div>
+        </div>
+
+        <!-- Vinyl + Track Info -->
+        <div class="my-6 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-6 relative z-10">
+          <!-- Vinyl Record Visual -->
+          <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+            <div class="vinyl-spin w-32 h-32 rounded-full bg-gradient-to-tr from-burgundy-void via-burgundy-elevated to-wine-accent border-4 border-blush-primary/30 shadow-editorial flex items-center justify-center relative">
+              <!-- Vinyl Grooves -->
+              <div class="absolute inset-3 rounded-full border border-blush-primary/15"></div>
+              <div class="absolute inset-6 rounded-full border border-blush-primary/15"></div>
+              <!-- Center Label -->
+              <div class="w-12 h-12 rounded-full bg-blush-primary flex items-center justify-center text-burgundy-void font-serif italic font-bold text-sm shadow-inner">
+                BC
+              </div>
+            </div>
+          </div>
+
+          <!-- Track Details -->
+          <div class="text-center sm:text-left lg:text-center xl:text-left space-y-1.5 flex-1">
+            <span id="track-mood" class="inline-block px-3 py-0.5 rounded-full bg-wine-accent/70 border border-blush-primary/25 text-[10px] uppercase tracking-widest text-blush-light">
+              Modo Foco • Social Listening
+            </span>
+            <h3 id="track-title" class="font-serif text-2xl sm:text-3xl text-cream-text font-semibold leading-tight">
+              Velvet Midnight Lounge
+            </h3>
+            <p id="track-artist" class="text-xs sm:text-sm text-blush-muted">
+              Bruna Coelho Curadoria • Ambient Lo-Fi
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Progress Bar -->
+        <div class="space-y-2 relative z-10">
+          <div id="progress-container" class="w-full h-2 bg-burgundy-void/90 rounded-full overflow-hidden cursor-pointer border border-blush-primary/15 group">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-wine-accent via-blush-primary to-blush-light w-0 transition-all duration-150 rounded-full"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-blush-muted font-mono">
+            <span id="current-time">0:00</span>
+            <span id="total-time">2:45</span>
+          </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="mt-5 pt-4 border-t border-blush-primary/15 flex items-center justify-between gap-3 relative z-10">
+          <!-- Volume Control -->
+          <div class="flex items-center gap-2">
+            <button id="mute-btn" aria-label="Silenciar" class="w-9 h-9 rounded-full bg-burgundy-void/70 border border-blush-primary/20 text-blush-light hover:text-blush-primary flex items-center justify-center transition">
+              <i id="volume-icon" class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+            <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 sm:w-20 accent-[#E5B8B7] cursor-pointer h-1 bg-burgundy-void rounded-lg" />
+          </div>
+
+          <!-- Main Playback Buttons -->
+          <div class="flex items-center gap-3">
+            <button id="prev-btn" aria-label="Faixa anterior" class="w-10 h-10 rounded-full bg-burgundy-void/80 border border-blush-primary/25 text-blush-light hover:border-blush-primary hover:text-blush-primary flex items-center justify-center transition">
+              <i class="fa-solid fa-backward-step text-sm"></i>
+            </button>
+
+            <button id="play-pause-btn" aria-label="Tocar ou Pausar" class="w-14 h-14 rounded-full bg-blush-primary text-burgundy-void hover:bg-blush-light hover:scale-105 active:scale-95 flex items-center justify-center shadow-glow-blush transition">
+              <i id="play-icon" class="fa-solid fa-play text-lg ml-0.5"></i>
+            </button>
+
+            <button id="next-btn" aria-label="Próxima faixa" class="w-10 h-10 rounded-full bg-burgundy-void/80 border border-blush-primary/25 text-blush-light hover:border-blush-primary hover:text-blush-primary flex items-center justify-center transition">
+              <i class="fa-solid fa-forward-step text-sm"></i>
+            </button>
+          </div>
+
+          <!-- Playlist Selector Pill -->
+          <button id="playlist-toggle-btn" class="px-3 py-2 rounded-full bg-burgundy-void/70 border border-blush-primary/20 text-[11px] text-blush-light hover:border-blush-primary transition flex items-center gap-1.5">
+            <i class="fa-solid fa-list-ul text-blush-primary"></i>
+            <span class="hidden sm:inline">Faixas</span>
+          </button>
+        </div>
+
+        <!-- Expandable Mini Playlist -->
+        <div id="playlist-drawer" class="hidden mt-4 pt-3 border-t border-blush-primary/15 space-y-1.5 relative z-10">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. BREVE RESUMO: FORMAÇÃO ACADÊMICA & EXPERIÊNCIA (PDF Pág. 3)
+    ========================================================== -->
+    <section id="resumo" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 lg:p-12 shadow-editorial">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-blush-primary/15">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-blush-primary font-semibold block mb-2">Trajetória & Qualificações</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-cream-text">
+            Breve <span class="italic text-blush-primary">Resumo</span>
+          </h2>
+        </div>
+        <p class="text-sm text-blush-muted max-w-md">
+          Combinação de formação estratégica em Marketing Digital, certificações em comunidade e vivência prática em atendimento de alta demanda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
+        <!-- Coluna 1: Formação Acadêmica & Certificações -->
+        <div class="bg-burgundy-card/70 border border-blush-primary/15 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-wine-accent border border-blush-primary/30 flex items-center justify-center text-blush-primary">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-blush-light">Formação Acadêmica</h3>
+          </div>
+
+          <div class="space-y-5 relative before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1px] before:bg-blush-primary/25">
+            <!-- Item 1 -->
+            <div class="pl-7 relative">
+              <span class="w-3.5 h-3.5 rounded-full bg-blush-primary border-4 border-burgundy-card absolute left-0 top-1.5"></span>
+              <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2025 – 2027</span>
+              <h4 class="text-base sm:text-lg font-semibold text-cream-text mt-0.5">Tecnólogo em Marketing Digital</h4>
+              <p class="text-sm text-blush-muted">Universidade Cruzeiro do Sul Virtual</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="pl-7 relative">
+              <span class="w-3.5 h-3.5 rounded-full bg-wine-accent border-2 border-blush-primary absolute left-0 top-1.5"></span>
+              <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2026 • Certificação</span>
+              <h4 class="text-base sm:text-lg font-semibold text-cream-text mt-0.5">Engajamento e Moderação de Comunidade</h4>
+              <p class="text-sm text-blush-muted">Certificação Meta</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="pl-7 relative">
+              <span class="w-3.5 h-3.5 rounded-full bg-wine-accent border-2 border-blush-primary absolute left-0 top-1.5"></span>
+              <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2026 • Certificação</span>
+              <h4 class="text-base sm:text-lg font-semibold text-cream-text mt-0.5">Escrita Criativa</h4>
+              <p class="text-sm text-blush-muted">Certificação PUCRS</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Experiência Profissional & Prêmios -->
+        <div class="bg-burgundy-card/70 border border-blush-primary/15 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-wine-accent border border-blush-primary/30 flex items-center justify-center text-blush-primary">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-blush-light">Experiência</h3>
+          </div>
+
+          <div class="space-y-5 relative before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1px] before:bg-blush-primary/25">
+            <!-- Exp 1 -->
+            <div class="pl-7 relative">
+              <span class="w-3.5 h-3.5 rounded-full bg-blush-primary border-4 border-burgundy-card absolute left-0 top-1.5"></span>
+              <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2021 – Atual</span>
+              <h4 class="text-base sm:text-lg font-semibold text-cream-text mt-0.5">Teleperformance — Agente de Redes Sociais</h4>
+              <p class="text-sm text-blush-muted">Produtos Globo • Atendimento digital em redes sociais em operações de altíssimo volume.</p>
+            </div>
+
+            <!-- Exp 2 -->
+            <div class="pl-7 relative">
+              <span class="w-3.5 h-3.5 rounded-full bg-wine-accent border-2 border-blush-primary absolute left-0 top-1.5"></span>
+              <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2026 • Aditivo de 1 Mês</span>
+              <h4 class="text-base sm:text-lg font-semibold text-cream-text mt-0.5">Teleperformance — Analista de Redes Sociais</h4>
+              <p class="text-sm text-blush-muted">Atuação focada em análise de métricas, social listening e suporte estratégico à operação.</p>
+            </div>
+
+            <!-- Exp 3 (Prêmios) -->
+            <div class="pl-7 relative">
+              <span class="w-3.5 h-3.5 rounded-full bg-blush-light border-2 border-wine-accent absolute left-0 top-1.5"></span>
+              <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2022 e 2023 • Reconhecimento</span>
+              <h4 class="text-base sm:text-lg font-semibold text-cream-text mt-0.5">Prêmios da Operação</h4>
+              <p class="text-sm text-blush-muted">Vencedora nos prêmios <strong class="text-blush-light font-medium">Consumidor Moderno</strong> e <strong class="text-blush-light font-medium">Smart Customer</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SERVIÇOS & ESPECIALIDADES (Estilo Image 1 Pills + PDF Págs. 4, 5, 6)
+    ========================================================== -->
+    <section id="servicos" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 lg:p-12 shadow-editorial space-y-10">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="text-xs uppercase tracking-[0.25em] text-blush-primary font-semibold">O que eu entrego</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-text">
+          Meus <span class="italic text-blush-primary">Serviços</span> & Especialidades
+        </h2>
+        <p class="text-sm sm:text-base text-blush-muted">
+          Atuação completa entre comunidade, análise de dados e construção de relacionamento próximo com o público.
+        </p>
+      </div>
+
+      <!-- Niche & Specialties Pill Cloud (Inspired directly by Image 1's "MY Niche & SPECIALITIES") -->
+      <div class="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
+        <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
+          <i class="fa-solid fa-comments text-blush-primary mr-2"></i>Atendimento em Alto Volume
+        </span>
+        <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
+          <i class="fa-solid fa-shield-heart text-blush-primary mr-2"></i>Gestão de Crises
+        </span>
+        <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
+          <i class="fa-solid fa-ear-listen text-blush-primary mr-2"></i>Social Listening
+        </span>
+        <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
+          <i class="fa-solid fa-chart-line text-blush-primary mr-2"></i>Relatórios & Insights
+        </span>
+        <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
+          <i class="fa-solid fa-wand-magic-sparkles text-blush-primary mr-2"></i>Tom de Voz & Humor
+        </span>
+        <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
+          <i class="fa-solid fa-film text-blush-primary mr-2"></i>Interação com Conteúdo
+        </span>
+      </div>
+
+      <!-- 3 Core Service Pillars from PDF Pages 4, 5 & 6 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Pillar 01: Atendimento em Redes Sociais (PDF Page 4) -->
+        <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-serif italic text-3xl text-blush-primary">01.</span>
+              <span class="w-11 h-11 rounded-2xl bg-wine-accent/80 border border-blush-primary/25 flex items-center justify-center text-blush-light group-hover:scale-110 transition">
+                <i class="fa-solid fa-headset"></i>
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl text-cream-text leading-snug">
+              Atendimento em <span class="italic text-blush-primary">Redes Sociais</span>
+            </h3>
+
+            <div class="space-y-4 pt-2 border-t border-blush-primary/10">
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.16em] text-blush-primary font-semibold mb-1">
+                  Atendimento em Alto Volume
+                </h4>
+                <p class="text-sm text-blush-light/80 leading-relaxed">
+                  Respostas rápidas e humanas no Instagram, X, Facebook, TikTok e YouTube, mesmo em picos de audiência, com tempo médio de resposta de 2 minutos.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.16em] text-blush-primary font-semibold mb-1">
+                  Gestão de Crises e Casos Sensíveis
+                </h4>
+                <p class="text-sm text-blush-light/80 leading-relaxed">
+                  Mediação de reclamações e instabilidades com empatia, clareza e foco em manter a confiança e a satisfação do público.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-blush-primary/10 flex flex-wrap gap-2 text-[11px] text-blush-muted">
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Instagram</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">X / Twitter</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">TikTok</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">YouTube</span>
+          </div>
+        </article>
+
+        <!-- Pillar 02: Social Listening (PDF Page 5) -->
+        <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-serif italic text-3xl text-blush-primary">02.</span>
+              <span class="w-11 h-11 rounded-2xl bg-wine-accent/80 border border-blush-primary/25 flex items-center justify-center text-blush-light group-hover:scale-110 transition">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl text-cream-text leading-snug">
+              Social <span class="italic text-blush-primary">Listening</span>
+            </h3>
+
+            <div class="space-y-4 pt-2 border-t border-blush-primary/10">
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.16em] text-blush-primary font-semibold mb-1">
+                  Monitoramento e Relatórios
+                </h4>
+                <p class="text-sm text-blush-light/80 leading-relaxed">
+                  Acompanhamento das redes, das lojas de apps e das menções às marcas, com relatórios diários do que está em alta e do que precisa melhorar.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.16em] text-blush-primary font-semibold mb-1">
+                  Insights para Marca e Produto
+                </h4>
+                <p class="text-sm text-blush-light/80 leading-relaxed">
+                  Uso de <strong class="text-cream-text font-medium">Sprinklr</strong> e <strong class="text-cream-text font-medium">Buzzmonitor</strong> para transformar o que o público diz em recomendações para produto, conteúdo e experiência do usuário.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-blush-primary/10 flex flex-wrap gap-2 text-[11px] text-blush-muted">
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Sprinklr</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Buzzmonitor</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">App Stores</span>
+          </div>
+        </article>
+
+        <!-- Pillar 03: Tom de Voz & Humor (PDF Page 6) -->
+        <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="font-serif italic text-3xl text-blush-primary">03.</span>
+              <span class="w-11 h-11 rounded-2xl bg-wine-accent/80 border border-blush-primary/25 flex items-center justify-center text-blush-light group-hover:scale-110 transition">
+                <i class="fa-regular fa-face-laugh-wink"></i>
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl text-cream-text leading-snug">
+              Tom de Voz <span class="italic text-blush-primary">& Humor</span>
+            </h3>
+
+            <div class="space-y-4 pt-2 border-t border-blush-primary/10">
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.16em] text-blush-primary font-semibold mb-1">
+                  Respostas com Personalidade
+                </h4>
+                <p class="text-sm text-blush-light/80 leading-relaxed">
+                  Respostas leves e bem-humoradas, no tom de cada marca, que resolvem o problema sem perder a simpatia.
+                </p>
+              </div>
+
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.16em] text-blush-primary font-semibold mb-1">
+                  Interação com o Conteúdo
+                </h4>
+                <p class="text-sm text-blush-light/80 leading-relaxed">
+                  Respostas bem-humoradas que interagem com o conteúdo quando o público pergunta, por exemplo, o nome de um filme, série ou programa.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-blush-primary/10 flex flex-wrap gap-2 text-[11px] text-blush-muted">
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Brand Voice</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Engajamento</span>
+            <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Cultura Pop</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. TRABALHOS & ESTUDOS DE CASO (Aparência 1 Phone Mockups + PDF Págs. 7, 8, 9, 10)
+    ========================================================== -->
+    <section id="trabalhos" class="space-y-8">
+      
+      <!-- Section Title Banner + Interactive Category Filter -->
+      <div class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2">
+            <span class="text-xs uppercase tracking-[0.25em] text-blush-primary font-semibold block">Portfólio Prático</span>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-text">
+              Trabalhos & <span class="italic text-blush-primary">Cases</span>
+            </h2>
+            <p class="text-sm text-blush-muted max-w-2xl">
+              Simulações reais de rotina com a marca fictícia <strong class="text-blush-light">VibePlay</strong>, relatórios de Social Listening e gestão de crise em estreias.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="case-filters">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full bg-blush-primary text-burgundy-void text-xs font-semibold uppercase tracking-wider transition">
+              Todos (4)
+            </button>
+            <button data-filter="atendimento" class="filter-btn px-4 py-2 rounded-full bg-burgundy-card border border-blush-primary/25 text-blush-light text-xs font-medium uppercase tracking-wider hover:border-blush-primary transition">
+              Atendimento
+            </button>
+            <button data-filter="crise" class="filter-btn px-4 py-2 rounded-full bg-burgundy-card border border-blush-primary/25 text-blush-light text-xs font-medium uppercase tracking-wider hover:border-blush-primary transition">
+              Gestão de Crise
+            </button>
+            <button data-filter="listening" class="filter-btn px-4 py-2 rounded-full bg-burgundy-card border border-blush-primary/25 text-blush-light text-xs font-medium uppercase tracking-wider hover:border-blush-primary transition">
+              Social Listening
+            </button>
+            <button data-filter="humor" class="filter-btn px-4 py-2 rounded-full bg-burgundy-card border border-blush-primary/25 text-blush-light text-xs font-medium uppercase tracking-wider hover:border-blush-primary transition">
+              Humor no Conteúdo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 1: ATENDIMENTO (PDF Page 7 — Styled with Image 1's Phone Mockups) -->
+      <div data-category="atendimento" class="case-block bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blush-primary/15 pb-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.22em] text-blush-primary font-semibold">Case 01 • @vibeplay</span>
+            <h3 class="font-serif text-3xl sm:text-4xl text-cream-text mt-1">
+              Atendimento <span class="italic text-blush-primary">em Redes Sociais</span>
+            </h3>
+          </div>
+          <p class="text-sm text-blush-light/80 max-w-lg">
+            Casos de atendimento com marcas fictícias: reclamação, problema técnico e informação sobre um programa. Tom leve, linguagem clara e caminho seguro para o privado.
+          </p>
+        </div>
+
+        <!-- 3 Phone Mockups Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          
+          <!-- Phone 1: Informação (Casa Aberta Ao Vivo) -->
+          <div class="phone-frame p-4 flex flex-col justify-between">
+            <div>
+              <div class="phone-notch"></div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-blush-primary/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-wine-accent border border-blush-primary/40 flex items-center justify-center text-[10px] font-bold text-blush-light">VP</span>
+                  <div>
+                    <p class="text-xs font-semibold text-cream-text">@vibeplay</p>
+                    <p class="text-[10px] text-blush-muted">Instagram • Informação</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-wine-accent/80 text-[10px] text-blush-light uppercase tracking-wider">Ao Vivo</span>
+              </div>
+
+              <!-- Context Banner -->
+              <div class="bg-burgundy-card rounded-xl p-3 mb-3 border border-blush-primary/15">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blush-primary">CASA ABERTA AO VIVO</p>
+                <p class="text-[11px] text-blush-muted">Sem 24h, com votação no app! Programas + melhores momentos</p>
+              </div>
+
+              <!-- User Comment -->
+              <div class="bg-burgundy-void/90 rounded-2xl p-3.5 mb-3 border border-white/5">
+                <p class="text-xs font-semibold text-blush-light mb-1">Rafael:</p>
+                <p class="text-xs text-cream-text/90 leading-relaxed">
+                  "Vai ter câmera 24h no app nessa edição do Casa Aberta ou só na TV?? Preciso saber pra assinar"
+                </p>
+              </div>
+
+              <!-- VibePlay Reply -->
+              <div class="bg-wine-accent/55 rounded-2xl p-3.5 border border-blush-primary/30">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-xs font-semibold text-blush-primary">VibePlay</span>
+                  <span class="px-1.5 py-0.2 rounded bg-blush-primary/20 text-[9px] text-blush-light">Autor</span>
+                </div>
+                <p class="text-xs text-cream-text leading-relaxed">
+                  "Boa noite, Rafael! Nesta edição, o Casa Aberta não terá câmeras 24h. Mas você não fica de fora: programas ao vivo quase todo dia, melhores momentos e votação pelo app para decidir os rumos da disputa. Fica de olho no app!"
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2 border-t border-blush-primary/10 text-center text-[10px] text-blush-muted uppercase tracking-widest">
+              Clareza & Conversão
+            </div>
+          </div>
+
+          <!-- Phone 2: Reclamação (Assinatura Pix) -->
+          <div class="phone-frame p-4 flex flex-col justify-between">
+            <div>
+              <div class="phone-notch"></div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-blush-primary/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-wine-accent border border-blush-primary/40 flex items-center justify-center text-[10px] font-bold text-blush-light">VP</span>
+                  <div>
+                    <p class="text-xs font-semibold text-cream-text">@vibeplay</p>
+                    <p class="text-[10px] text-blush-muted">Instagram • Reclamação</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-blush-primary/20 text-[10px] text-blush-primary uppercase tracking-wider">DM Segura</span>
+              </div>
+
+              <!-- Context Banner -->
+              <div class="bg-burgundy-card rounded-xl p-3 mb-3 border border-blush-primary/15">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blush-primary">ASSINATURA PIX</p>
+                <p class="text-[11px] text-blush-muted">Pix confirmado, mas erro no acesso? Suporte & confirmação na DM</p>
+              </div>
+
+              <!-- User Comment -->
+              <div class="bg-burgundy-void/90 rounded-2xl p-3.5 mb-3 border border-white/5">
+                <p class="text-xs font-semibold text-blush-light mb-1">Giovana:</p>
+                <p class="text-xs text-cream-text/90 leading-relaxed">
+                  "Gente, fui tentar assistir e minha assinatura tá dando erro no pagamento mesmo já tendo pago no Pix alguém me ajuda por favor!!"
+                </p>
+              </div>
+
+              <!-- VibePlay Reply -->
+              <div class="bg-wine-accent/55 rounded-2xl p-3.5 border border-blush-primary/30">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-xs font-semibold text-blush-primary">VibePlay</span>
+                  <span class="px-1.5 py-0.2 rounded bg-blush-primary/20 text-[9px] text-blush-light">Autor</span>
+                </div>
+                <p class="text-xs text-cream-text leading-relaxed">
+                  "Oi, Giovana! Pagou no Pix e ainda deu erro? Vamos resolver isso rapidinho. Tentei te chamar no privado, mas parece que a nossa DM resolveu fazer greve. Consegue mandar um 'oi' lá pra gente começar? Aí confirmo seus dados com segurança."
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2 border-t border-blush-primary/10 text-center text-[10px] text-blush-muted uppercase tracking-widest">
+              Empatia & Segurança LGPD
+            </div>
+          </div>
+
+          <!-- Phone 3: Técnico (Smart TV Erro 404) -->
+          <div class="phone-frame p-4 flex flex-col justify-between">
+            <div>
+              <div class="phone-notch"></div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-blush-primary/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-full bg-wine-accent border border-blush-primary/40 flex items-center justify-center text-[10px] font-bold text-blush-light">VP</span>
+                  <div>
+                    <p class="text-xs font-semibold text-cream-text">@vibeplay</p>
+                    <p class="text-[10px] text-blush-muted">X (Twitter) • Técnico</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-wine-accent/80 text-[10px] text-blush-light uppercase tracking-wider">Suporte TV</span>
+              </div>
+
+              <!-- Context Banner -->
+              <div class="bg-burgundy-card rounded-xl p-3 mb-3 border border-blush-primary/15">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-blush-primary">SMART TV ERRO 404</p>
+                <p class="text-[11px] text-blush-muted">Tela preta na hora H? Central de ajuda + DM</p>
+              </div>
+
+              <!-- User Comment -->
+              <div class="bg-burgundy-void/90 rounded-2xl p-3.5 mb-3 border border-white/5">
+                <p class="text-xs font-semibold text-blush-light mb-1">Bia (@bia.tv):</p>
+                <p class="text-xs text-cream-text/90 leading-relaxed">
+                  "@vibeplay o app travou na tela preta bem na hora do capítulo decisivo e agora dá erro 404 na minha TV vocês tão me ignorando né??"
+                </p>
+              </div>
+
+              <!-- VibePlay Reply -->
+              <div class="bg-wine-accent/55 rounded-2xl p-3.5 border border-blush-primary/30">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-xs font-semibold text-blush-primary">VibePlay</span>
+                  <span class="px-1.5 py-0.2 rounded bg-blush-primary/20 text-[9px] text-blush-light">Autor</span>
+                </div>
+                <p class="text-xs text-cream-text leading-relaxed">
+                  "Te ignorar? Jamais, Bia! Só que a DM não quis colaborar... Separei umas dicas: ajuda.vibeplay.com.br/erro-tv. Se nada resolver, chama a gente no privado que a porta tá aberta ❤️"
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-2 border-t border-blush-primary/10 text-center text-[10px] text-blush-muted uppercase tracking-widest">
+              Desarmando Tensão
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CASE 2: GESTÃO DE CRISE (PDF Page 8 — Styled like Image 1's Editorial Case Study) -->
+      <div data-category="crise" class="case-block bg-gradient-to-br from-burgundy-deep via-burgundy-card to-burgundy-deep border border-blush-primary/20 rounded-[2rem] p-7 sm:p-10 shadow-editorial">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="text-xs uppercase tracking-[0.22em] text-blush-primary font-semibold">Case 02 • Estudo de Caso</span>
+              <h3 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-cream-text mt-1">
+                Gestão <span class="italic text-blush-primary">de Crise</span>
+              </h3>
+              <p class="text-sm text-blush-light/80 mt-2">
+                Caso fictício: na estreia de um reality, o app caiu por 20 minutos e as menções negativas dispararam.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-burgundy-void/75 border border-blush-primary/15 rounded-2xl p-5">
+                <span class="text-[11px] uppercase tracking-widest text-blush-primary font-bold block mb-2">01. Situação</span>
+                <p class="text-sm text-cream-text/90 leading-relaxed">
+                  Queda do app na estreia, com aumento repentino de reclamações simultâneas nas redes sociais.
+                </p>
+              </div>
+
+              <div class="bg-burgundy-void/75 border border-blush-primary/15 rounded-2xl p-5">
+                <span class="text-[11px] uppercase tracking-widest text-blush-primary font-bold block mb-2">02. O Que Eu Fiz</span>
+                <p class="text-sm text-cream-text/90 leading-relaxed">
+                  Separei os comentários por tipo, respondi primeiro os mais críticos com mensagem padrão no tom da marca, avisei produto e operação e atualizei o público assim que o app voltou.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-wine-accent/40 border border-blush-primary/30 rounded-2xl p-5">
+              <span class="text-[11px] uppercase tracking-widest text-blush-light font-bold block mb-1">Aprendizado Chave</span>
+              <p class="text-sm text-cream-text">
+                Ter respostas prontas e um canal direto com produto reduz drasticamente o tempo de reação em momentos críticos.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Highlight Metrics Card (Inspired by Image 1 Case Study Stats) -->
+          <div class="lg:col-span-5">
+            <div class="bg-burgundy-void border border-blush-primary/25 rounded-[1.75rem] p-7 space-y-6 shadow-editorial relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-blush-primary/15 pb-4">
+                <span class="font-serif italic text-2xl text-blush-primary">Resultados</span>
+                <span class="text-[10px] uppercase tracking-widest text-blush-muted">*Números Fictícios</span>
+              </div>
+
+              <div class="space-y-5">
+                <div class="flex items-baseline justify-between border-b border-blush-primary/10 pb-4">
+                  <div>
+                    <p class="font-serif text-4xl sm:text-5xl text-blush-light font-semibold">320</p>
+                    <p class="text-xs uppercase tracking-wider text-blush-muted mt-1">Mensagens respondidas</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-wine-accent text-xs text-blush-light font-medium">em 40 minutos</span>
+                </div>
+
+                <div class="flex items-baseline justify-between border-b border-blush-primary/10 pb-4">
+                  <div>
+                    <p class="font-serif text-4xl sm:text-5xl text-blush-primary font-semibold">-35%</p>
+                    <p class="text-xs uppercase tracking-wider text-blush-muted mt-1">Menções negativas</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-burgundy-card border border-blush-primary/20 text-xs text-blush-light">na hora seguinte</span>
+                </div>
+
+                <div class="flex items-baseline justify-between">
+                  <div>
+                    <p class="font-serif text-4xl sm:text-5xl text-cream-text font-semibold">20 min</p>
+                    <p class="text-xs uppercase tracking-wider text-blush-muted mt-1">Janela de instabilidade</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-burgundy-card border border-blush-primary/20 text-xs text-blush-light">100% monitorada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 3: SOCIAL LISTENING DASHBOARD (PDF Page 9) -->
+      <div data-category="listening" class="case-block bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-blush-primary/15 pb-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.22em] text-blush-primary font-semibold">Case 03 • Inteligência de Dados</span>
+            <h3 class="font-serif text-3xl sm:text-4xl text-cream-text mt-1">
+              Social <span class="italic text-blush-primary">Listening</span>
+            </h3>
+            <p class="text-sm text-blush-light/80 mt-2 max-w-2xl">
+              Exemplo de relatório diário com dados fictícios: temas em alta, reclamações por rede, avaliações nas lojas de apps, sentimento do dia e 3 recomendações estratégicas.
+            </p>
+          </div>
+          <span class="text-[11px] uppercase tracking-widest text-blush-muted shrink-0">Dados Ilustrativos</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Block 1: Temas em Alta -->
+          <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-2xl text-blush-light">1. Temas em Alta</h4>
+              <i class="fa-solid fa-fire text-blush-primary"></i>
+            </div>
+
+            <div class="space-y-3">
+              <div class="bg-burgundy-void/80 rounded-2xl p-4 border border-blush-primary/10">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-cream-text">1. Final do Casa Aberta</span>
+                  <span class="text-xs font-bold text-blush-primary">1.240 menções</span>
+                </div>
+                <p class="text-xs italic text-blush-muted">"Quero rever o último episódio"</p>
+              </div>
+
+              <div class="bg-burgundy-void/80 rounded-2xl p-4 border border-blush-primary/10">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-cream-text">2. Queda do app na estreia</span>
+                  <span class="text-xs font-bold text-blush-primary">860 menções</span>
+                </div>
+                <p class="text-xs italic text-blush-muted">"Travou bem na hora do programa"</p>
+              </div>
+
+              <div class="bg-burgundy-void/80 rounded-2xl p-4 border border-blush-primary/10">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-cream-text">3. Nova série de comédia</span>
+                  <span class="text-xs font-bold text-blush-primary">410 menções</span>
+                </div>
+                <p class="text-xs italic text-blush-muted">"Qual é o nome daquela série?"</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Reclamações por Rede -->
+          <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="font-serif text-2xl text-blush-light">2. Reclamações por Rede</h4>
+                <i class="fa-solid fa-chart-pie text-blush-primary"></i>
+              </div>
+
+              <div class="space-y-4 pt-2">
+                <!-- X -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium text-cream-text flex items-center gap-2"><i class="fa-brands fa-x-twitter text-blush-primary"></i> X (Twitter)</span>
+                    <span class="font-bold text-blush-primary">48%</span>
+                  </div>
+                  <div class="w-full h-3 bg-burgundy-void rounded-full overflow-hidden">
+                    <div class="h-full bg-blush-primary rounded-full" style="width: 48%"></div>
+                  </div>
+                </div>
+
+                <!-- Instagram -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium text-cream-text flex items-center gap-2"><i class="fa-brands fa-instagram text-blush-primary"></i> Instagram</span>
+                    <span class="font-bold text-blush-light">30%</span>
+                  </div>
+                  <div class="w-full h-3 bg-burgundy-void rounded-full overflow-hidden">
+                    <div class="h-full bg-blush-light/80 rounded-full" style="width: 30%"></div>
+                  </div>
+                </div>
+
+                <!-- TikTok -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium text-cream-text flex items-center gap-2"><i class="fa-brands fa-tiktok text-blush-primary"></i> TikTok</span>
+                    <span class="font-bold text-blush-muted">22%</span>
+                  </div>
+                  <div class="w-full h-3 bg-burgundy-void rounded-full overflow-hidden">
+                    <div class="h-full bg-wine-accent border border-blush-primary/40 rounded-full" style="width: 22%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sentimento do Dia Bar -->
+            <div class="bg-burgundy-void/80 rounded-2xl p-4 border border-blush-primary/15 space-y-2.5">
+              <p class="text-xs uppercase tracking-wider text-blush-primary font-semibold">Sentimento do Dia</p>
+              <div class="w-full h-3 rounded-full overflow-hidden flex">
+                <div class="bg-blush-primary h-full" style="width: 52%" title="Positivo 52%"></div>
+                <div class="bg-blush-muted/60 h-full" style="width: 28%" title="Neutro 28%"></div>
+                <div class="bg-wine-accent h-full" style="width: 20%" title="Negativo 20%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-blush-light/90">
+                <span>Positivo <strong>52%</strong></span>
+                <span>Neutro <strong>28%</strong></span>
+                <span>Negativo <strong>20%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 3: Recomendações Estratégicas -->
+          <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif text-2xl text-blush-light">3. Recomendações</h4>
+              <i class="fa-solid fa-lightbulb text-blush-primary"></i>
+            </div>
+
+            <div class="space-y-3">
+              <div class="bg-burgundy-void/80 rounded-2xl p-4 border-l-4 border-blush-primary">
+                <span class="text-[11px] uppercase tracking-wider text-blush-primary font-bold block">1. Produto</span>
+                <p class="text-sm text-cream-text mt-1">Reforçar a infraestrutura do app em horários de estreia e picos de audiência.</p>
+              </div>
+
+              <div class="bg-burgundy-void/80 rounded-2xl p-4 border-l-4 border-blush-light">
+                <span class="text-[11px] uppercase tracking-wider text-blush-light font-bold block">2. Conteúdo</span>
+                <p class="text-sm text-cream-text mt-1">Explicar de forma clara onde assistir aos melhores momentos e episódios completos.</p>
+              </div>
+
+              <div class="bg-burgundy-void/80 rounded-2xl p-4 border-l-4 border-wine-accent">
+                <span class="text-[11px] uppercase tracking-wider text-blush-muted font-bold block">3. Atendimento</span>
+                <p class="text-sm text-cream-text mt-1">Criar resposta pronta alinhada ao tom da marca para agilizar comunicação em instabilidades.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CASE 4: HUMOR NO CONTEÚDO (PDF Page 10 — Styled with Image 1's Social Cards) -->
+      <div data-category="humor" class="case-block bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blush-primary/15 pb-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.22em] text-blush-primary font-semibold">Case 04 • Criatividade & Engajamento</span>
+            <h3 class="font-serif text-3xl sm:text-4xl text-cream-text mt-1">
+              Humor <span class="italic text-blush-primary">no Conteúdo</span>
+            </h3>
+          </div>
+          <p class="text-sm text-blush-light/80 max-w-lg">
+            Uma interação do meu dia a dia (responder o nome de um conteúdo com humor) e 2 exercícios criativos com simulações para marcas fictícias.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Grupo dos Amigos (Spoiler) -->
+          <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-wine-accent text-[11px] text-blush-light font-medium">Exercício Criativo • Meme</span>
+                <span class="text-xs text-blush-muted">@vibeplay</span>
+              </div>
+
+              <div class="bg-burgundy-void rounded-2xl p-4 border border-blush-primary/10 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-blush-primary">GRUPO DOS AMIGOS • SPOILER</p>
+                <p class="text-sm text-cream-text font-medium">"Gente, não acredito que o final foi [SPOILER]"</p>
+                <p class="text-xs text-blush-muted">Quando alguém solta spoiler no grupo de amigos.</p>
+              </div>
+
+              <div class="bg-wine-accent/45 rounded-2xl p-4 border border-blush-primary/25">
+                <p class="text-xs font-semibold text-blush-primary mb-1">VibePlay Autor:</p>
+                <p class="text-sm text-cream-text">
+                  "Quem soltou spoiler no grupo, o RH da VibePlay quer uma palavrinha 👀"
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-blush-muted pt-2 border-t border-blush-primary/10">
+              <span><i class="fa-regular fa-heart text-blush-primary mr-1"></i> Engajamento orgânico</span>
+              <span>Tom leve</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Ilha Perdida (Rotina Real Adaptada) -->
+          <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-blush-primary text-burgundy-void text-[11px] font-semibold">Dia a Dia • Catálogo</span>
+                <span class="text-xs text-blush-muted">@vibeplay</span>
+              </div>
+
+              <div class="bg-burgundy-void rounded-2xl p-4 border border-blush-primary/10 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-blush-primary">ILHA PERDIDA • 45 MIN</p>
+                <p class="text-xs text-blush-muted">Aquele casal perdido numa ilha... qual o nome?</p>
+                <p class="text-sm text-cream-text pt-1">
+                  <strong class="text-blush-light">Carol:</strong> "Qual é o nome daquela série em que o casal se perde numa ilha?"
+                </p>
+              </div>
+
+              <div class="bg-wine-accent/45 rounded-2xl p-4 border border-blush-primary/25">
+                <p class="text-xs font-semibold text-blush-primary mb-1">VibePlay Autor:</p>
+                <p class="text-sm text-cream-text">
+                  "Esse mistério eu resolvo, Carol! É Ilha Perdida, aqui na VibePlay. Aviso: depois do primeiro episódio ninguém dorme 👀🍿"
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-blush-muted pt-2 border-t border-blush-primary/10">
+              <span><i class="fa-solid fa-heart text-blush-primary mr-1"></i> 619 curtidas</span>
+              <span>Descoberta de catálogo</span>
+            </div>
+          </div>
+
+          <!-- Card 3: 03:00 da Manhã (Maratona) -->
+          <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-wine-accent text-[11px] text-blush-light font-medium">Exercício Criativo • Maratona</span>
+                <span class="text-xs text-blush-muted">@vibeplay</span>
+              </div>
+
+              <div class="bg-burgundy-void rounded-2xl p-4 border border-blush-primary/10 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-blush-primary">03:00 DA MANHÃ • MARATONA</p>
+                <p class="text-sm text-cream-text font-medium">"Só mais um episódio" e já são 03:00 da manhã.</p>
+                <p class="text-xs text-blush-muted">Conexão direta com o hábito do público de streaming.</p>
+              </div>
+
+              <div class="bg-wine-accent/45 rounded-2xl p-4 border border-blush-primary/25">
+                <p class="text-xs font-semibold text-blush-primary mb-1">VibePlay Autor:</p>
+                <p class="text-sm text-cream-text">
+                  "A gente não julga. A gente só deixa o próximo episódio carregando 😴✨"
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-blush-muted pt-2 border-t border-blush-primary/10">
+              <span><i class="fa-solid fa-heart text-blush-primary mr-1"></i> 842 curtidas</span>
+              <span>1h • Identificação</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         6. FOOTER / CONTATO EDITORIAL (Inspirado na Image 2 + PDF Pág. 11)
+    ========================================================== -->
+    <footer id="contato" class="bg-gradient-to-br from-wine-accent via-burgundy-card to-burgundy-void border border-blush-primary/25 rounded-[2rem] p-8 sm:p-12 shadow-editorial relative overflow-hidden">
+      <!-- Subtle Rosé Glow -->
+      <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-blush-primary/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="h-[1px] w-10 bg-blush-primary"></span>
+            <span class="text-xs uppercase tracking-[0.25em] text-blush-primary font-semibold">Contato</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-text leading-tight">
+            Vamos trabalhar <span class="italic text-blush-primary">juntos?</span>
+          </h2>
+
+          <p class="text-sm sm:text-base text-blush-light/85 max-w-xl leading-relaxed">
+            Pronta para fortalecer a presença digital da sua marca, transformar atendimento em relacionamento e gerar insights reais a partir do que a sua comunidade diz.
+          </p>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <a href="https://wa.me/5515997418070" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-blush-primary text-burgundy-void font-semibold text-xs uppercase tracking-[0.18em] hover:bg-blush-light transition flex items-center gap-2.5 shadow-glow-blush">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Chamar no WhatsApp</span>
+            </a>
+
+            <button onclick="copyContact('b.coelhox@outlook.com', 'E-mail copiado!')" class="px-6 py-3.5 rounded-full bg-burgundy-void/80 border border-blush-primary/35 text-blush-light font-medium text-xs uppercase tracking-[0.18em] hover:border-blush-primary transition flex items-center gap-2">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar E-mail</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contact Details Stack (Like Image 2 Footer) -->
+        <div class="lg:col-span-5 space-y-3">
+          <a href="tel:+5515997418070" class="flex items-center justify-between p-4 rounded-2xl bg-burgundy-void/70 border border-blush-primary/20 hover:border-blush-primary transition group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-wine-accent/80 flex items-center justify-center text-blush-primary">
+                <i class="fa-solid fa-phone"></i>
+              </span>
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-blush-muted block">Telefone / WhatsApp</span>
+                <span class="text-sm sm:text-base font-medium text-cream-text">(15) 99741 8070</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blush-muted group-hover:text-blush-primary transition"></i>
+          </a>
+
+          <a href="mailto:b.coelhox@outlook.com" class="flex items-center justify-between p-4 rounded-2xl bg-burgundy-void/70 border border-blush-primary/20 hover:border-blush-primary transition group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-wine-accent/80 flex items-center justify-center text-blush-primary">
+                <i class="fa-regular fa-envelope"></i>
+              </span>
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-blush-muted block">E-mail</span>
+                <span class="text-sm sm:text-base font-medium text-cream-text">b.coelhox@outlook.com</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blush-muted group-hover:text-blush-primary transition"></i>
+          </a>
+
+          <a href="https://linkedin.com/in/itscoelho" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-burgundy-void/70 border border-blush-primary/20 hover:border-blush-primary transition group">
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-wine-accent/80 flex items-center justify-center text-blush-primary">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </span>
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-blush-muted block">LinkedIn</span>
+                <span class="text-sm sm:text-base font-medium text-cream-text">linkedin.com/in/itscoelho</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blush-muted group-hover:text-blush-primary transition"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="relative z-10 mt-10 pt-6 border-t border-blush-primary/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blush-muted">
+        <p>© 2026 Bruna Coelho • Community Manager & Social Listening</p>
+        <p class="font-serif italic text-sm text-blush-primary">Transformando reclamação em boa conversa e dados em decisão.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: MUSIC PLAYER (TONE.JS SYNTH), FILTERS & UI
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. Toast Notification Helper (Replaces alert())
+    // ---------------------------------------------------------
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    // ---------------------------------------------------------
+    // 2. Copy Contact Helper (execCommand fallback for iframe)
+    // ---------------------------------------------------------
+    function copyContact(text, successMsg) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Não foi possível copiar.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // ---------------------------------------------------------
+    // 3. Profile Photo Live Uploader (So Bruna can swap her exact photo)
+    // ---------------------------------------------------------
+    const uploadAvatar = document.getElementById('upload-avatar');
+    const profilePhoto = document.getElementById('profile-photo');
+    if (uploadAvatar && profilePhoto) {
+      uploadAvatar.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            profilePhoto.src = ev.target.result;
+            showToast('Foto de perfil atualizada!');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. Case Study Category Filter
+    // ---------------------------------------------------------
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const caseBlocks = document.querySelectorAll('.case-block');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Reset active styles
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-blush-primary', 'text-burgundy-void', 'font-semibold');
+          b.classList.add('bg-burgundy-card', 'border', 'border-blush-primary/25', 'text-blush-light', 'font-medium');
+        });
+
+        // Apply active style
+        btn.classList.add('active', 'bg-blush-primary', 'text-burgundy-void', 'font-semibold');
+        btn.classList.remove('bg-burgundy-card', 'border', 'border-blush-primary/25', 'text-blush-light', 'font-medium');
+
+        const selected = btn.getAttribute('data-filter');
+        caseBlocks.forEach(block => {
+          if (selected === 'all' || block.getAttribute('data-category') === selected) {
+            block.style.display = 'block';
+          } else {
+            block.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 5. Built-in Lo-Fi / Ambient Music Player (Tone.js)
+    //    No external MP3 URLs needed — generates warm lush chords!
+    // ---------------------------------------------------------
+    const tracks = [
+      {
+        title: "Velvet Midnight Lounge",
+        artist: "Bruna Coelho Curadoria • Ambient Lo-Fi",
+        mood: "Modo Foco • Social Listening",
+        duration: 165, // 2:45
+        tempo: 76,
+        chords: [
+          ["F3", "A3", "C4", "E4"],
+          ["E3", "G3", "B3", "D4"],
+          ["D3", "F3", "A3", "C4"],
+          ["C3", "E3", "G3", "B3"]
+        ]
+      },
+      {
+        title: "Burgundy Dusk & Coffee",
+        artist: "Bruna Coelho Curadoria • Chill Rhodes",
+        mood: "Criatividade • Tom de Voz",
+        duration: 140, // 2:20
+        tempo: 84,
+        chords: [
+          ["A3", "C4", "E4", "G4"],
+          ["F3", "A3", "C4", "E4"],
+          ["C3", "E3", "G3", "B3"],
+          ["G3", "B3", "D4", "F4"]
+        ]
+      },
+      {
+        title: "After Hours Streaming",
+        artist: "Bruna Coelho Curadoria • Deep Synth",
+        mood: "Maratona • 03:00 da Manhã",
+        duration: 190, // 3:10
+        tempo: 70,
+        chords: [
+          ["D3", "F3", "A3", "C4", "E4"],
+          ["G3", "B3", "D4", "F4"],
+          ["C3", "E3", "G3", "B3", "D4"],
+          ["A2", "E3", "G3", "C4"]
+        ]
+      }
+    ];
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let synth = null;
+    let chordLoop = null;
+    let reverb = null;
+
+    // UI Elements
+    const playerCard = document.getElementById('music-player-card');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const trackTitle = document.getElementById('track-title');
+    const trackArtist = document.getElementById('track-artist');
+    const trackMood = document.getElementById('track-mood');
+    const currentTimeEl = document.getElementById('current-time');
+    const totalTimeEl = document.getElementById('total-time');
+    const progressBar = document.getElementById('progress-bar');
+    const progressContainer = document.getElementById('progress-container');
+    const volumeSlider = document.getElementById('volume-slider');
+    const muteBtn = document.getElementById('mute-btn');
+    const volumeIcon = document.getElementById('volume-icon');
+    const playlistToggleBtn = document.getElementById('playlist-toggle-btn');
+    const playlistDrawer = document.getElementById('playlist-drawer');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function renderPlaylist() {
+      playlistDrawer.innerHTML = tracks.map((t, idx) => `
+        <button onclick="selectTrack(${idx})" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-left transition ${idx === currentTrackIndex ? 'bg-wine-accent/80 border border-blush-primary/40 text-cream-text' : 'bg-burgundy-void/60 hover:bg-burgundy-void text-blush-light/80'}">
+          <div class="truncate pr-2">
+            <p class="text-xs font-semibold truncate">${idx + 1}. ${t.title}</p>
+            <p class="text-[10px] text-blush-muted truncate">${t.mood}</p>
+          </div>
+          <span class="text-[11px] font-mono text-blush-primary shrink-0">${formatTime(t.duration)}</span>
+        </button>
+      `).join('');
+    }
+
+    function loadTrack(index) {
+      currentTrackIndex = (index + tracks.length) % tracks.length;
+      const track = tracks[currentTrackIndex];
+      elapsedSeconds = 0;
+
+      trackTitle.textContent = track.title;
+      trackArtist.textContent = track.artist;
+      trackMood.textContent = track.mood;
+      currentTimeEl.textContent = "0:00";
+      totalTimeEl.textContent = formatTime(track.duration);
+      progressBar.style.width = "0%";
+
+      renderPlaylist();
+
+      if (isPlaying) {
+        setupAudioLoop();
+      }
+    }
+
+    async function initAudioEngine() {
+      if (!synth) {
+        await Tone.start();
+        reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "sine" },
+          envelope: {
+            attack: 0.8,
+            decay: 0.5,
+            sustain: 0.6,
+            release: 2.2
+          }
+        }).connect(reverb);
+        updateVolume(volumeSlider.value);
+      }
+    }
+
+    function setupAudioLoop() {
+      if (chordLoop) {
+        chordLoop.stop();
+        chordLoop.dispose();
+      }
+      const track = tracks[currentTrackIndex];
+      Tone.Transport.bpm.value = track.tempo;
+      let step = 0;
+
+      chordLoop = new Tone.Loop((time) => {
+        const chord = track.chords[step % track.chords.length];
+        synth.triggerAttackRelease(chord, "1m", time, 0.35);
+        step++;
+      }, "1m").start(0);
+
+      if (Tone.Transport.state !== "started") {
+        Tone.Transport.start();
+      }
+    }
+
+    async function togglePlay() {
+      try {
+        await initAudioEngine();
+        if (!isPlaying) {
+          isPlaying = true;
+          playerCard.classList.add('playing');
+          playIcon.classList.remove('fa-play', 'ml-0.5');
+          playIcon.classList.add('fa-pause');
+          setupAudioLoop();
+
+          timerInterval = setInterval(() => {
+            const track = tracks[currentTrackIndex];
+            elapsedSeconds++;
+            if (elapsedSeconds >= track.duration) {
+              loadTrack(currentTrackIndex + 1);
+            } else {
+              currentTimeEl.textContent = formatTime(elapsedSeconds);
+              const pct = (elapsedSeconds / track.duration) * 100;
+              progressBar.style.width = `${pct}%`;
+            }
+          }, 1000);
+        } else {
+          pauseAudio();
+        }
+      } catch (e) {
+        showToast("Clique novamente para ativar o áudio.");
+      }
+    }
+
+    function pauseAudio() {
+      isPlaying = false;
+      playerCard.classList.remove('playing');
+      playIcon.classList.remove('fa-pause');
+      playIcon.classList.add('fa-play', 'ml-0.5');
+      clearInterval(timerInterval);
+      if (Tone.Transport.state === "started") {
+        Tone.Transport.pause();
+      }
+    }
+
+    window.selectTrack = function(idx) {
+      loadTrack(idx);
+      if (!isPlaying) {
+        togglePlay();
+      }
+    };
+
+    function updateVolume(val) {
+      const v = parseFloat(val);
+      if (synth) {
+        synth.volume.value = v === 0 ? -Infinity : Tone.gainToDb(v * 0.4);
+      }
+      if (v === 0) {
+        volumeIcon.className = "fa-solid fa-volume-xmark text-xs text-blush-muted";
+      } else if (v < 0.5) {
+        volumeIcon.className = "fa-solid fa-volume-low text-xs";
+      } else {
+        volumeIcon.className = "fa-solid fa-volume-high text-xs";
+      }
+    }
+
+    // Event Listeners for Player
+    playPauseBtn.addEventListener('click', togglePlay);
+    prevBtn.addEventListener('click', () => loadTrack(currentTrackIndex - 1));
+    nextBtn.addEventListener('click', () => loadTrack(currentTrackIndex + 1));
+
+    progressContainer.addEventListener('click', (e) => {
+      const rect = progressContainer.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+      const track = tracks[currentTrackIndex];
+      elapsedSeconds = Math.floor(ratio * track.duration);
+      currentTimeEl.textContent = formatTime(elapsedSeconds);
+      progressBar.style.width = `${ratio * 100}%`;
+    });
+
+    volumeSlider.addEventListener('input', (e) => updateVolume(e.target.value));
+
+    let lastVolume = 0.7;
+    muteBtn.addEventListener('click', () => {
+      if (parseFloat(volumeSlider.value) > 0) {
+        lastVolume = volumeSlider.value;
+        volumeSlider.value = 0;
+      } else {
+        volumeSlider.value = lastVolume;
+      }
+      updateVolume(volumeSlider.value);
+    });
+
+    playlistToggleBtn.addEventListener('click', () => {
+      playlistDrawer.classList.toggle('hidden');
+    });
+
+    // Initialize Player UI
+    loadTrack(0);
+  </script>
+</body>
+</html>
+```
