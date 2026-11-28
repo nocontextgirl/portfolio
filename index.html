@@ -17,7 +17,7 @@
   <!-- Font Awesome for Crisp Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Tone.js for Real Built-In Ambient / Lo-Fi Music Synthesizer -->
+  <!-- Tone.js for Real Built-In Ambient / Lo-Fi Music Synthesizer Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <script>
@@ -240,7 +240,7 @@
             <!-- Main Portrait Container -->
             <div class="rounded-[2rem] overflow-hidden border-2 border-blush-primary/30 bg-gradient-to-b from-wine-accent/60 to-burgundy-card p-3 shadow-editorial relative group">
               <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-burgundy-void">
-                <!-- Portrait SVG / High-End Editorial Representation + Custom Photo Uploader -->
+                <!-- Foto configurada para o arquivo profile-photo.jpg na raiz do repositório -->
                 <img 
                   id="profile-photo"
                   src="profile-photo.jpg" 
@@ -256,7 +256,7 @@
                     <span class="text-[10px] uppercase tracking-[0.2em] text-blush-primary block">Atendimento & Dados</span>
                     <p class="font-serif italic text-xl text-cream-text">Bruna Coelho</p>
                   </div>
-                  <label for="upload-avatar" title="Trocar foto de perfil" class="cursor-pointer px-3 py-1.5 rounded-full bg-burgundy-void/85 backdrop-blur-md border border-blush-primary/40 text-[11px] text-blush-light hover:bg-blush-primary hover:text-burgundy-void transition flex items-center gap-1.5">
+                  <label for="upload-avatar" title="Testar outra foto localmente" class="cursor-pointer px-3 py-1.5 rounded-full bg-burgundy-void/85 backdrop-blur-md border border-blush-primary/40 text-[11px] text-blush-light hover:bg-blush-primary hover:text-burgundy-void transition flex items-center gap-1.5">
                     <i class="fa-solid fa-camera"></i>
                     <span>Foto</span>
                   </label>
@@ -354,6 +354,9 @@
 
       <!-- Right Card: TOCADOR DE MÚSICA NA ÁREA SOBRE -->
       <div id="music-player-card" class="lg:col-span-5 bg-gradient-to-br from-burgundy-card via-burgundy-deep to-wine-accent/40 border border-blush-primary/25 rounded-[2rem] p-7 sm:p-9 shadow-editorial flex flex-col justify-between relative overflow-hidden">
+        <!-- Elemento de áudio nativo para arquivos .mp3 reais -->
+        <audio id="audio-element" preload="metadata"></audio>
+
         <!-- Subtle Decorative Glow -->
         <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-blush-primary/10 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -378,10 +381,8 @@
           <!-- Vinyl Record Visual -->
           <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
             <div class="vinyl-spin w-32 h-32 rounded-full bg-gradient-to-tr from-burgundy-void via-burgundy-elevated to-wine-accent border-4 border-blush-primary/30 shadow-editorial flex items-center justify-center relative">
-              <!-- Vinyl Grooves -->
               <div class="absolute inset-3 rounded-full border border-blush-primary/15"></div>
               <div class="absolute inset-6 rounded-full border border-blush-primary/15"></div>
-              <!-- Center Label -->
               <div class="w-12 h-12 rounded-full bg-blush-primary flex items-center justify-center text-burgundy-void font-serif italic font-bold text-sm shadow-inner">
                 BC
               </div>
@@ -479,7 +480,6 @@
           </div>
 
           <div class="space-y-5 relative before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1px] before:bg-blush-primary/25">
-            <!-- Item 1 -->
             <div class="pl-7 relative">
               <span class="w-3.5 h-3.5 rounded-full bg-blush-primary border-4 border-burgundy-card absolute left-0 top-1.5"></span>
               <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2025 – 2027</span>
@@ -487,7 +487,6 @@
               <p class="text-sm text-blush-muted">Universidade Cruzeiro do Sul Virtual</p>
             </div>
 
-            <!-- Item 2 -->
             <div class="pl-7 relative">
               <span class="w-3.5 h-3.5 rounded-full bg-wine-accent border-2 border-blush-primary absolute left-0 top-1.5"></span>
               <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2026 • Certificação</span>
@@ -495,7 +494,6 @@
               <p class="text-sm text-blush-muted">Certificação Meta</p>
             </div>
 
-            <!-- Item 3 -->
             <div class="pl-7 relative">
               <span class="w-3.5 h-3.5 rounded-full bg-wine-accent border-2 border-blush-primary absolute left-0 top-1.5"></span>
               <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2026 • Certificação</span>
@@ -515,7 +513,6 @@
           </div>
 
           <div class="space-y-5 relative before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1px] before:bg-blush-primary/25">
-            <!-- Exp 1 -->
             <div class="pl-7 relative">
               <span class="w-3.5 h-3.5 rounded-full bg-blush-primary border-4 border-burgundy-card absolute left-0 top-1.5"></span>
               <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2021 – Atual</span>
@@ -523,7 +520,6 @@
               <p class="text-sm text-blush-muted">Produtos Globo • Atendimento digital em redes sociais em operações de altíssimo volume.</p>
             </div>
 
-            <!-- Exp 2 -->
             <div class="pl-7 relative">
               <span class="w-3.5 h-3.5 rounded-full bg-wine-accent border-2 border-blush-primary absolute left-0 top-1.5"></span>
               <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2026 • Aditivo de 1 Mês</span>
@@ -531,7 +527,6 @@
               <p class="text-sm text-blush-muted">Atuação focada em análise de métricas, social listening e suporte estratégico à operação.</p>
             </div>
 
-            <!-- Exp 3 (Prêmios) -->
             <div class="pl-7 relative">
               <span class="w-3.5 h-3.5 rounded-full bg-blush-light border-2 border-wine-accent absolute left-0 top-1.5"></span>
               <span class="text-[11px] uppercase tracking-widest text-blush-primary font-semibold">2022 e 2023 • Reconhecimento</span>
@@ -547,7 +542,6 @@
          4. SERVIÇOS & ESPECIALIDADES (Estilo Image 1 Pills + PDF Págs. 4, 5, 6)
     ========================================================== -->
     <section id="servicos" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 lg:p-12 shadow-editorial space-y-10">
-      <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto space-y-3">
         <span class="text-xs uppercase tracking-[0.25em] text-blush-primary font-semibold">O que eu entrego</span>
         <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-text">
@@ -558,7 +552,6 @@
         </p>
       </div>
 
-      <!-- Niche & Specialties Pill Cloud (Inspired directly by Image 1's "MY Niche & SPECIALITIES") -->
       <div class="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
         <span class="specialty-pill px-5 py-2.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-xs sm:text-sm text-blush-light font-medium">
           <i class="fa-solid fa-comments text-blush-primary mr-2"></i>Atendimento em Alto Volume
@@ -580,10 +573,8 @@
         </span>
       </div>
 
-      <!-- 3 Core Service Pillars from PDF Pages 4, 5 & 6 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        <!-- Pillar 01: Atendimento em Redes Sociais (PDF Page 4) -->
         <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
           <div class="space-y-5">
             <div class="flex items-center justify-between">
@@ -626,7 +617,6 @@
           </div>
         </article>
 
-        <!-- Pillar 02: Social Listening (PDF Page 5) -->
         <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
           <div class="space-y-5">
             <div class="flex items-center justify-between">
@@ -668,7 +658,6 @@
           </div>
         </article>
 
-        <!-- Pillar 03: Tom de Voz & Humor (PDF Page 6) -->
         <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
           <div class="space-y-5">
             <div class="flex items-center justify-between">
@@ -718,7 +707,6 @@
     ========================================================== -->
     <section id="trabalhos" class="space-y-8">
       
-      <!-- Section Title Banner + Interactive Category Filter -->
       <div class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-2">
@@ -731,7 +719,6 @@
             </p>
           </div>
 
-          <!-- Filter Buttons -->
           <div class="flex flex-wrap gap-2" id="case-filters">
             <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full bg-blush-primary text-burgundy-void text-xs font-semibold uppercase tracking-wider transition">
               Todos (4)
@@ -752,7 +739,7 @@
         </div>
       </div>
 
-      <!-- CASE 1: ATENDIMENTO (PDF Page 7 — Styled with Image 1's Phone Mockups) -->
+      <!-- CASE 1: ATENDIMENTO -->
       <div data-category="atendimento" class="case-block bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial space-y-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blush-primary/15 pb-6">
           <div>
@@ -766,10 +753,8 @@
           </p>
         </div>
 
-        <!-- 3 Phone Mockups Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           
-          <!-- Phone 1: Informação (Casa Aberta Ao Vivo) -->
           <div class="phone-frame p-4 flex flex-col justify-between">
             <div>
               <div class="phone-notch"></div>
@@ -784,13 +769,11 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-wine-accent/80 text-[10px] text-blush-light uppercase tracking-wider">Ao Vivo</span>
               </div>
 
-              <!-- Context Banner -->
               <div class="bg-burgundy-card rounded-xl p-3 mb-3 border border-blush-primary/15">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-blush-primary">CASA ABERTA AO VIVO</p>
                 <p class="text-[11px] text-blush-muted">Sem 24h, com votação no app! Programas + melhores momentos</p>
               </div>
 
-              <!-- User Comment -->
               <div class="bg-burgundy-void/90 rounded-2xl p-3.5 mb-3 border border-white/5">
                 <p class="text-xs font-semibold text-blush-light mb-1">Rafael:</p>
                 <p class="text-xs text-cream-text/90 leading-relaxed">
@@ -798,7 +781,6 @@
                 </p>
               </div>
 
-              <!-- VibePlay Reply -->
               <div class="bg-wine-accent/55 rounded-2xl p-3.5 border border-blush-primary/30">
                 <div class="flex items-center gap-1.5 mb-1">
                   <span class="text-xs font-semibold text-blush-primary">VibePlay</span>
@@ -815,7 +797,6 @@
             </div>
           </div>
 
-          <!-- Phone 2: Reclamação (Assinatura Pix) -->
           <div class="phone-frame p-4 flex flex-col justify-between">
             <div>
               <div class="phone-notch"></div>
@@ -830,13 +811,11 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-blush-primary/20 text-[10px] text-blush-primary uppercase tracking-wider">DM Segura</span>
               </div>
 
-              <!-- Context Banner -->
               <div class="bg-burgundy-card rounded-xl p-3 mb-3 border border-blush-primary/15">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-blush-primary">ASSINATURA PIX</p>
                 <p class="text-[11px] text-blush-muted">Pix confirmado, mas erro no acesso? Suporte & confirmação na DM</p>
               </div>
 
-              <!-- User Comment -->
               <div class="bg-burgundy-void/90 rounded-2xl p-3.5 mb-3 border border-white/5">
                 <p class="text-xs font-semibold text-blush-light mb-1">Giovana:</p>
                 <p class="text-xs text-cream-text/90 leading-relaxed">
@@ -844,7 +823,6 @@
                 </p>
               </div>
 
-              <!-- VibePlay Reply -->
               <div class="bg-wine-accent/55 rounded-2xl p-3.5 border border-blush-primary/30">
                 <div class="flex items-center gap-1.5 mb-1">
                   <span class="text-xs font-semibold text-blush-primary">VibePlay</span>
@@ -861,7 +839,6 @@
             </div>
           </div>
 
-          <!-- Phone 3: Técnico (Smart TV Erro 404) -->
           <div class="phone-frame p-4 flex flex-col justify-between">
             <div>
               <div class="phone-notch"></div>
@@ -876,13 +853,11 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-wine-accent/80 text-[10px] text-blush-light uppercase tracking-wider">Suporte TV</span>
               </div>
 
-              <!-- Context Banner -->
               <div class="bg-burgundy-card rounded-xl p-3 mb-3 border border-blush-primary/15">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-blush-primary">SMART TV ERRO 404</p>
                 <p class="text-[11px] text-blush-muted">Tela preta na hora H? Central de ajuda + DM</p>
               </div>
 
-              <!-- User Comment -->
               <div class="bg-burgundy-void/90 rounded-2xl p-3.5 mb-3 border border-white/5">
                 <p class="text-xs font-semibold text-blush-light mb-1">Bia (@bia.tv):</p>
                 <p class="text-xs text-cream-text/90 leading-relaxed">
@@ -890,7 +865,6 @@
                 </p>
               </div>
 
-              <!-- VibePlay Reply -->
               <div class="bg-wine-accent/55 rounded-2xl p-3.5 border border-blush-primary/30">
                 <div class="flex items-center gap-1.5 mb-1">
                   <span class="text-xs font-semibold text-blush-primary">VibePlay</span>
@@ -910,7 +884,7 @@
         </div>
       </div>
 
-      <!-- CASE 2: GESTÃO DE CRISE (PDF Page 8 — Styled like Image 1's Editorial Case Study) -->
+      <!-- CASE 2: GESTÃO DE CRISE -->
       <div data-category="crise" class="case-block bg-gradient-to-br from-burgundy-deep via-burgundy-card to-burgundy-deep border border-blush-primary/20 rounded-[2rem] p-7 sm:p-10 shadow-editorial">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-6">
@@ -948,7 +922,6 @@
             </div>
           </div>
 
-          <!-- Right Highlight Metrics Card (Inspired by Image 1 Case Study Stats) -->
           <div class="lg:col-span-5">
             <div class="bg-burgundy-void border border-blush-primary/25 rounded-[1.75rem] p-7 space-y-6 shadow-editorial relative overflow-hidden">
               <div class="flex items-center justify-between border-b border-blush-primary/15 pb-4">
@@ -986,7 +959,7 @@
         </div>
       </div>
 
-      <!-- CASE 3: SOCIAL LISTENING DASHBOARD (PDF Page 9) -->
+      <!-- CASE 3: SOCIAL LISTENING DASHBOARD -->
       <div data-category="listening" class="case-block bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-blush-primary/15 pb-6">
           <div>
@@ -1003,7 +976,6 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
-          <!-- Block 1: Temas em Alta -->
           <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
               <h4 class="font-serif text-2xl text-blush-light">1. Temas em Alta</h4>
@@ -1037,7 +1009,6 @@
             </div>
           </div>
 
-          <!-- Block 2: Reclamações por Rede -->
           <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 flex flex-col justify-between space-y-5">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -1046,7 +1017,6 @@
               </div>
 
               <div class="space-y-4 pt-2">
-                <!-- X -->
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
                     <span class="font-medium text-cream-text flex items-center gap-2"><i class="fa-brands fa-x-twitter text-blush-primary"></i> X (Twitter)</span>
@@ -1057,7 +1027,6 @@
                   </div>
                 </div>
 
-                <!-- Instagram -->
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
                     <span class="font-medium text-cream-text flex items-center gap-2"><i class="fa-brands fa-instagram text-blush-primary"></i> Instagram</span>
@@ -1068,7 +1037,6 @@
                   </div>
                 </div>
 
-                <!-- TikTok -->
                 <div>
                   <div class="flex justify-between text-xs mb-1.5">
                     <span class="font-medium text-cream-text flex items-center gap-2"><i class="fa-brands fa-tiktok text-blush-primary"></i> TikTok</span>
@@ -1081,7 +1049,6 @@
               </div>
             </div>
 
-            <!-- Sentimento do Dia Bar -->
             <div class="bg-burgundy-void/80 rounded-2xl p-4 border border-blush-primary/15 space-y-2.5">
               <p class="text-xs uppercase tracking-wider text-blush-primary font-semibold">Sentimento do Dia</p>
               <div class="w-full h-3 rounded-full overflow-hidden flex">
@@ -1097,7 +1064,6 @@
             </div>
           </div>
 
-          <!-- Block 3: Recomendações Estratégicas -->
           <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
               <h4 class="font-serif text-2xl text-blush-light">3. Recomendações</h4>
@@ -1125,7 +1091,7 @@
         </div>
       </div>
 
-      <!-- CASE 4: HUMOR NO CONTEÚDO (PDF Page 10 — Styled with Image 1's Social Cards) -->
+      <!-- CASE 4: HUMOR NO CONTEÚDO -->
       <div data-category="humor" class="case-block bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial space-y-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blush-primary/15 pb-6">
           <div>
@@ -1141,7 +1107,6 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          <!-- Card 1: Grupo dos Amigos (Spoiler) -->
           <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -1169,7 +1134,6 @@
             </div>
           </div>
 
-          <!-- Card 2: Ilha Perdida (Rotina Real Adaptada) -->
           <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -1199,7 +1163,6 @@
             </div>
           </div>
 
-          <!-- Card 3: 03:00 da Manhã (Maratona) -->
           <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -1236,7 +1199,6 @@
          6. FOOTER / CONTATO EDITORIAL (Inspirado na Image 2 + PDF Pág. 11)
     ========================================================== -->
     <footer id="contato" class="bg-gradient-to-br from-wine-accent via-burgundy-card to-burgundy-void border border-blush-primary/25 rounded-[2rem] p-8 sm:p-12 shadow-editorial relative overflow-hidden">
-      <!-- Subtle Rosé Glow -->
       <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-blush-primary/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -1267,7 +1229,6 @@
           </div>
         </div>
 
-        <!-- Contact Details Stack (Like Image 2 Footer) -->
         <div class="lg:col-span-5 space-y-3">
           <a href="tel:+5515997418070" class="flex items-center justify-between p-4 rounded-2xl bg-burgundy-void/70 border border-blush-primary/20 hover:border-blush-primary transition group">
             <div class="flex items-center gap-3.5">
@@ -1310,7 +1271,6 @@
         </div>
       </div>
 
-      <!-- Bottom Copyright Bar -->
       <div class="relative z-10 mt-10 pt-6 border-t border-blush-primary/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blush-muted">
         <p>© 2026 Bruna Coelho • Community Manager & Social Listening</p>
         <p class="font-serif italic text-sm text-blush-primary">Transformando reclamação em boa conversa e dados em decisão.</p>
@@ -1320,11 +1280,11 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: MUSIC PLAYER (TONE.JS SYNTH), FILTERS & UI
+       JAVASCRIPT: MUSIC PLAYER (MP3 + TONE.JS SYNTH), FILTERS & UI
   ========================================================== -->
   <script>
     // ---------------------------------------------------------
-    // 1. Toast Notification Helper (Replaces alert())
+    // 1. Toast Notification Helper
     // ---------------------------------------------------------
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1340,7 +1300,7 @@
     }
 
     // ---------------------------------------------------------
-    // 2. Copy Contact Helper (execCommand fallback for iframe)
+    // 2. Copy Contact Helper
     // ---------------------------------------------------------
     function copyContact(text, successMsg) {
       const tempInput = document.createElement('input');
@@ -1357,7 +1317,7 @@
     }
 
     // ---------------------------------------------------------
-    // 3. Profile Photo Live Uploader (So Bruna can swap her exact photo)
+    // 3. Profile Photo Live Uploader
     // ---------------------------------------------------------
     const uploadAvatar = document.getElementById('upload-avatar');
     const profilePhoto = document.getElementById('profile-photo');
@@ -1383,13 +1343,11 @@
 
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        // Reset active styles
         filterButtons.forEach(b => {
           b.classList.remove('active', 'bg-blush-primary', 'text-burgundy-void', 'font-semibold');
           b.classList.add('bg-burgundy-card', 'border', 'border-blush-primary/25', 'text-blush-light', 'font-medium');
         });
 
-        // Apply active style
         btn.classList.add('active', 'bg-blush-primary', 'text-burgundy-void', 'font-semibold');
         btn.classList.remove('bg-burgundy-card', 'border', 'border-blush-primary/25', 'text-blush-light', 'font-medium');
 
@@ -1405,15 +1363,17 @@
     });
 
     // ---------------------------------------------------------
-    // 5. Built-in Lo-Fi / Ambient Music Player (Tone.js)
-    //    No external MP3 URLs needed — generates warm lush chords!
+    // 5. PLAYLIST — EDITE AQUI OS NOMES, ARTISTAS E ARQUIVOS .MP3
+    //    Se você subir "musica1.mp3" no GitHub, o player toca ele.
+    //    Se o arquivo ainda não existir no GitHub, ele usa o som lo-fi automático!
     // ---------------------------------------------------------
     const tracks = [
       {
         title: "Velvet Midnight Lounge",
         artist: "Bruna Coelho Curadoria • Ambient Lo-Fi",
         mood: "Modo Foco • Social Listening",
-        duration: 165, // 2:45
+        file: "musica1.mp3",
+        duration: 165,
         tempo: 76,
         chords: [
           ["F3", "A3", "C4", "E4"],
@@ -1426,7 +1386,8 @@
         title: "Burgundy Dusk & Coffee",
         artist: "Bruna Coelho Curadoria • Chill Rhodes",
         mood: "Criatividade • Tom de Voz",
-        duration: 140, // 2:20
+        file: "musica2.mp3",
+        duration: 140,
         tempo: 84,
         chords: [
           ["A3", "C4", "E4", "G4"],
@@ -1439,7 +1400,8 @@
         title: "After Hours Streaming",
         artist: "Bruna Coelho Curadoria • Deep Synth",
         mood: "Maratona • 03:00 da Manhã",
-        duration: 190, // 3:10
+        file: "musica3.mp3",
+        duration: 190,
         tempo: 70,
         chords: [
           ["D3", "F3", "A3", "C4", "E4"],
@@ -1452,13 +1414,14 @@
 
     let currentTrackIndex = 0;
     let isPlaying = false;
+    let usingMp3 = false;
     let elapsedSeconds = 0;
     let timerInterval = null;
     let synth = null;
     let chordLoop = null;
     let reverb = null;
 
-    // UI Elements
+    const audioEl = document.getElementById('audio-element');
     const playerCard = document.getElementById('music-player-card');
     const playPauseBtn = document.getElementById('play-pause-btn');
     const playIcon = document.getElementById('play-icon');
@@ -1499,6 +1462,7 @@
       currentTrackIndex = (index + tracks.length) % tracks.length;
       const track = tracks[currentTrackIndex];
       elapsedSeconds = 0;
+      usingMp3 = false;
 
       trackTitle.textContent = track.title;
       trackArtist.textContent = track.artist;
@@ -1507,14 +1471,17 @@
       totalTimeEl.textContent = formatTime(track.duration);
       progressBar.style.width = "0%";
 
+      audioEl.pause();
+      audioEl.src = track.file || "";
+
       renderPlaylist();
 
       if (isPlaying) {
-        setupAudioLoop();
+        startPlayback();
       }
     }
 
-    async function initAudioEngine() {
+    async function initSynthEngine() {
       if (!synth) {
         await Tone.start();
         reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
@@ -1531,7 +1498,7 @@
       }
     }
 
-    function setupAudioLoop() {
+    function startSynthLoop() {
       if (chordLoop) {
         chordLoop.stop();
         chordLoop.dispose();
@@ -1551,27 +1518,43 @@
       }
     }
 
+    async function startPlayback() {
+      const track = tracks[currentTrackIndex];
+      clearInterval(timerInterval);
+
+      if (track.file) {
+        try {
+          audioEl.volume = parseFloat(volumeSlider.value);
+          await audioEl.play();
+          usingMp3 = true;
+          return;
+        } catch (err) {
+          usingMp3 = false;
+        }
+      }
+
+      await initSynthEngine();
+      startSynthLoop();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        if (elapsedSeconds >= track.duration) {
+          loadTrack(currentTrackIndex + 1);
+        } else {
+          currentTimeEl.textContent = formatTime(elapsedSeconds);
+          const pct = (elapsedSeconds / track.duration) * 100;
+          progressBar.style.width = `${pct}%`;
+        }
+      }, 1000);
+    }
+
     async function togglePlay() {
       try {
-        await initAudioEngine();
         if (!isPlaying) {
           isPlaying = true;
           playerCard.classList.add('playing');
           playIcon.classList.remove('fa-play', 'ml-0.5');
           playIcon.classList.add('fa-pause');
-          setupAudioLoop();
-
-          timerInterval = setInterval(() => {
-            const track = tracks[currentTrackIndex];
-            elapsedSeconds++;
-            if (elapsedSeconds >= track.duration) {
-              loadTrack(currentTrackIndex + 1);
-            } else {
-              currentTimeEl.textContent = formatTime(elapsedSeconds);
-              const pct = (elapsedSeconds / track.duration) * 100;
-              progressBar.style.width = `${pct}%`;
-            }
-          }, 1000);
+          await startPlayback();
         } else {
           pauseAudio();
         }
@@ -1586,10 +1569,26 @@
       playIcon.classList.remove('fa-pause');
       playIcon.classList.add('fa-play', 'ml-0.5');
       clearInterval(timerInterval);
+      audioEl.pause();
       if (Tone.Transport.state === "started") {
         Tone.Transport.pause();
       }
     }
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (usingMp3 && audioEl.duration) {
+        elapsedSeconds = audioEl.currentTime;
+        totalTimeEl.textContent = formatTime(audioEl.duration);
+        currentTimeEl.textContent = formatTime(elapsedSeconds);
+        progressBar.style.width = `${(elapsedSeconds / audioEl.duration) * 100}%`;
+      }
+    });
+
+    audioEl.addEventListener('ended', () => {
+      if (usingMp3) {
+        loadTrack(currentTrackIndex + 1);
+      }
+    });
 
     window.selectTrack = function(idx) {
       loadTrack(idx);
@@ -1600,6 +1599,7 @@
 
     function updateVolume(val) {
       const v = parseFloat(val);
+      audioEl.volume = v;
       if (synth) {
         synth.volume.value = v === 0 ? -Infinity : Tone.gainToDb(v * 0.4);
       }
@@ -1612,7 +1612,6 @@
       }
     }
 
-    // Event Listeners for Player
     playPauseBtn.addEventListener('click', togglePlay);
     prevBtn.addEventListener('click', () => loadTrack(currentTrackIndex - 1));
     nextBtn.addEventListener('click', () => loadTrack(currentTrackIndex + 1));
@@ -1621,10 +1620,15 @@
       const rect = progressContainer.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
       const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-      const track = tracks[currentTrackIndex];
-      elapsedSeconds = Math.floor(ratio * track.duration);
-      currentTimeEl.textContent = formatTime(elapsedSeconds);
-      progressBar.style.width = `${ratio * 100}%`;
+
+      if (usingMp3 && audioEl.duration) {
+        audioEl.currentTime = ratio * audioEl.duration;
+      } else {
+        const track = tracks[currentTrackIndex];
+        elapsedSeconds = Math.floor(ratio * track.duration);
+        currentTimeEl.textContent = formatTime(elapsedSeconds);
+        progressBar.style.width = `${ratio * 100}%`;
+      }
     });
 
     volumeSlider.addEventListener('input', (e) => updateVolume(e.target.value));
@@ -1644,7 +1648,6 @@
       playlistDrawer.classList.toggle('hidden');
     });
 
-    // Initialize Player UI
     loadTrack(0);
   </script>
 </body>
