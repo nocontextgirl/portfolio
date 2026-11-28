@@ -145,7 +145,7 @@
 </head>
 <body class="bg-burgundy-void bg-grain text-cream-text antialiased selection:bg-blush-primary selection:text-burgundy-void">
 
-  <!-- Toast Notification (Substitutes alert()) -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-burgundy-elevated border border-blush-primary/40 text-cream-text px-5 py-3.5 rounded-2xl shadow-editorial flex items-center gap-3">
       <span class="w-2.5 h-2.5 rounded-full bg-blush-primary animate-pulse"></span>
@@ -157,7 +157,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-8">
 
     <!-- =========================================================
-         1. HEADER & HERO EDITORIAL CARD (Aparência 1 + Cores 2)
+         1. HEADER & HERO EDITORIAL CARD
     ========================================================== -->
     <header id="inicio" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-editorial relative overflow-hidden">
       <!-- Ambient Wine Radial Glow -->
@@ -184,7 +184,7 @@
 
       <!-- Hero Content Grid -->
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Typography Block (Editorial Layout like Image 1 & 2) -->
+        <!-- Left Typography Block -->
         <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-card border border-blush-primary/25 text-blush-primary text-xs tracking-[0.2em] uppercase">
             <i class="fa-solid fa-sparkles text-[10px]"></i>
@@ -203,7 +203,7 @@
             </p>
           </div>
 
-          <!-- Quick Contact & Location Strip (Inspired by Image 1 Hero Sub-bar) -->
+          <!-- Quick Contact & Location Strip -->
           <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-blush-muted">
             <a href="tel:+5515997418070" class="hover:text-blush-light transition flex items-center gap-2">
               <i class="fa-brands fa-whatsapp text-blush-primary"></i> (15) 99741-8070
@@ -227,10 +227,10 @@
           </div>
         </div>
 
-        <!-- Right Visual Portrait Card (Styled with Editorial Framing & Upload Option) -->
+        <!-- Right Visual Portrait Card -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-sm">
-            <!-- Decorative Circular Stamp (Inspired by Image 2) -->
+            <!-- Decorative Circular Stamp -->
             <div class="hidden sm:flex absolute -top-5 -right-5 z-20 w-24 h-24 rounded-full bg-burgundy-elevated border border-blush-primary/40 items-center justify-center text-center p-2 shadow-editorial">
               <div class="text-[9px] uppercase tracking-[0.16em] text-blush-primary leading-tight font-semibold">
                 Tom de Voz<br/>• Dados •<br/>Comunidade
@@ -240,7 +240,6 @@
             <!-- Main Portrait Container -->
             <div class="rounded-[2rem] overflow-hidden border-2 border-blush-primary/30 bg-gradient-to-b from-wine-accent/60 to-burgundy-card p-3 shadow-editorial relative group">
               <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-burgundy-void">
-                <!-- Foto configurada para o arquivo profile-photo.jpg na raiz do repositório -->
                 <img 
                   id="profile-photo"
                   src="profile-photo.jpg" 
@@ -268,7 +267,7 @@
         </div>
       </div>
 
-      <!-- Trusted / Highlights Strip (Inspired by Image 1 Brand Bar) -->
+      <!-- Highlights Strip -->
       <div class="relative z-10 mt-10 pt-6 border-t border-blush-primary/15">
         <p class="text-center text-[11px] uppercase tracking-[0.25em] text-blush-muted mb-4">
           Destaques da Trajetória & Ferramentas
@@ -307,7 +306,7 @@
     ========================================================== -->
     <section id="quem-sou-eu" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       
-      <!-- Left Card: Quem Sou Eu (Editorial Bio + Metrics) -->
+      <!-- Left Card: Quem Sou Eu -->
       <div class="lg:col-span-7 bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial flex flex-col justify-between space-y-8">
         <div class="space-y-4">
           <div class="flex items-center gap-3">
@@ -327,7 +326,7 @@
           </p>
         </div>
 
-        <!-- 3 Pillar Cards (Inspired by Image 2 About Me Cards) -->
+        <!-- 3 Pillar Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div class="bg-burgundy-card border border-blush-primary/15 rounded-2xl p-5 hover:border-blush-primary/40 transition">
             <i class="fa-solid fa-bolt text-blush-primary text-lg mb-3 block"></i>
@@ -354,10 +353,8 @@
 
       <!-- Right Card: TOCADOR DE MÚSICA NA ÁREA SOBRE -->
       <div id="music-player-card" class="lg:col-span-5 bg-gradient-to-br from-burgundy-card via-burgundy-deep to-wine-accent/40 border border-blush-primary/25 rounded-[2rem] p-7 sm:p-9 shadow-editorial flex flex-col justify-between relative overflow-hidden">
-        <!-- Elemento de áudio nativo para arquivos .mp3 reais -->
         <audio id="audio-element" preload="metadata"></audio>
 
-        <!-- Subtle Decorative Glow -->
         <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-blush-primary/10 rounded-full blur-2xl pointer-events-none"></div>
 
         <!-- Player Header -->
@@ -378,7 +375,6 @@
 
         <!-- Vinyl + Track Info -->
         <div class="my-6 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-6 relative z-10">
-          <!-- Vinyl Record Visual -->
           <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
             <div class="vinyl-spin w-32 h-32 rounded-full bg-gradient-to-tr from-burgundy-void via-burgundy-elevated to-wine-accent border-4 border-blush-primary/30 shadow-editorial flex items-center justify-center relative">
               <div class="absolute inset-3 rounded-full border border-blush-primary/15"></div>
@@ -389,7 +385,6 @@
             </div>
           </div>
 
-          <!-- Track Details -->
           <div class="text-center sm:text-left lg:text-center xl:text-left space-y-1.5 flex-1">
             <span id="track-mood" class="inline-block px-3 py-0.5 rounded-full bg-wine-accent/70 border border-blush-primary/25 text-[10px] uppercase tracking-widest text-blush-light">
               Modo Foco • Social Listening
@@ -416,7 +411,6 @@
 
         <!-- Player Controls -->
         <div class="mt-5 pt-4 border-t border-blush-primary/15 flex items-center justify-between gap-3 relative z-10">
-          <!-- Volume Control -->
           <div class="flex items-center gap-2">
             <button id="mute-btn" aria-label="Silenciar" class="w-9 h-9 rounded-full bg-burgundy-void/70 border border-blush-primary/20 text-blush-light hover:text-blush-primary flex items-center justify-center transition">
               <i id="volume-icon" class="fa-solid fa-volume-high text-xs"></i>
@@ -424,7 +418,6 @@
             <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 sm:w-20 accent-[#E5B8B7] cursor-pointer h-1 bg-burgundy-void rounded-lg" />
           </div>
 
-          <!-- Main Playback Buttons -->
           <div class="flex items-center gap-3">
             <button id="prev-btn" aria-label="Faixa anterior" class="w-10 h-10 rounded-full bg-burgundy-void/80 border border-blush-primary/25 text-blush-light hover:border-blush-primary hover:text-blush-primary flex items-center justify-center transition">
               <i class="fa-solid fa-backward-step text-sm"></i>
@@ -439,7 +432,6 @@
             </button>
           </div>
 
-          <!-- Playlist Selector Pill -->
           <button id="playlist-toggle-btn" class="px-3 py-2 rounded-full bg-burgundy-void/70 border border-blush-primary/20 text-[11px] text-blush-light hover:border-blush-primary transition flex items-center gap-1.5">
             <i class="fa-solid fa-list-ul text-blush-primary"></i>
             <span class="hidden sm:inline">Faixas</span>
@@ -447,14 +439,12 @@
         </div>
 
         <!-- Expandable Mini Playlist -->
-        <div id="playlist-drawer" class="hidden mt-4 pt-3 border-t border-blush-primary/15 space-y-1.5 relative z-10">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="playlist-drawer" class="hidden mt-4 pt-3 border-t border-blush-primary/15 space-y-1.5 relative z-10"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         3. BREVE RESUMO: FORMAÇÃO ACADÊMICA & EXPERIÊNCIA (PDF Pág. 3)
+         3. BREVE RESUMO: FORMAÇÃO ACADÊMICA & EXPERIÊNCIA
     ========================================================== -->
     <section id="resumo" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 lg:p-12 shadow-editorial">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-blush-primary/15">
@@ -470,7 +460,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-8">
-        <!-- Coluna 1: Formação Acadêmica & Certificações -->
         <div class="bg-burgundy-card/70 border border-blush-primary/15 rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-wine-accent border border-blush-primary/30 flex items-center justify-center text-blush-primary">
@@ -503,7 +492,6 @@
           </div>
         </div>
 
-        <!-- Coluna 2: Experiência Profissional & Prêmios -->
         <div class="bg-burgundy-card/70 border border-blush-primary/15 rounded-3xl p-6 sm:p-8 space-y-6">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-wine-accent border border-blush-primary/30 flex items-center justify-center text-blush-primary">
@@ -539,7 +527,7 @@
     </section>
 
     <!-- =========================================================
-         4. SERVIÇOS & ESPECIALIDADES (Estilo Image 1 Pills + PDF Págs. 4, 5, 6)
+         4. SERVIÇOS & ESPECIALIDADES
     ========================================================== -->
     <section id="servicos" class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 lg:p-12 shadow-editorial space-y-10">
       <div class="text-center max-w-3xl mx-auto space-y-3">
@@ -574,7 +562,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
         <article class="bg-gradient-to-b from-burgundy-card to-burgundy-void border border-blush-primary/20 rounded-[1.75rem] p-7 flex flex-col justify-between hover:border-blush-primary/50 transition group">
           <div class="space-y-5">
             <div class="flex items-center justify-between">
@@ -698,15 +685,13 @@
             <span class="px-2.5 py-1 rounded-lg bg-burgundy-elevated/70">Cultura Pop</span>
           </div>
         </article>
-
       </div>
     </section>
 
     <!-- =========================================================
-         5. TRABALHOS & ESTUDOS DE CASO (Aparência 1 Phone Mockups + PDF Págs. 7, 8, 9, 10)
+         5. TRABALHOS & ESTUDOS DE CASO
     ========================================================== -->
     <section id="trabalhos" class="space-y-8">
-      
       <div class="bg-burgundy-deep border border-blush-primary/15 rounded-[2rem] p-7 sm:p-10 shadow-editorial">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-2">
@@ -754,7 +739,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          
           <div class="phone-frame p-4 flex flex-col justify-between">
             <div>
               <div class="phone-notch"></div>
@@ -880,7 +864,6 @@
               Desarmando Tensão
             </div>
           </div>
-
         </div>
       </div>
 
@@ -975,7 +958,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
           <div class="bg-burgundy-card/80 border border-blush-primary/15 rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
               <h4 class="font-serif text-2xl text-blush-light">1. Temas em Alta</h4>
@@ -1087,7 +1069,6 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
@@ -1106,7 +1087,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
           <div class="bg-burgundy-card border border-blush-primary/20 rounded-3xl p-6 flex flex-col justify-between space-y-5 hover:border-blush-primary/50 transition">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -1189,14 +1169,12 @@
               <span>1h • Identificação</span>
             </div>
           </div>
-
         </div>
       </div>
-
     </section>
 
     <!-- =========================================================
-         6. FOOTER / CONTATO EDITORIAL (Inspirado na Image 2 + PDF Pág. 11)
+         6. FOOTER / CONTATO EDITORIAL
     ========================================================== -->
     <footer id="contato" class="bg-gradient-to-br from-wine-accent via-burgundy-card to-burgundy-void border border-blush-primary/25 rounded-[2rem] p-8 sm:p-12 shadow-editorial relative overflow-hidden">
       <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-blush-primary/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -1280,12 +1258,9 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: MUSIC PLAYER (MP3 + TONE.JS SYNTH), FILTERS & UI
+       JAVASCRIPT: MUSIC PLAYER, FILTERS & UI
   ========================================================== -->
   <script>
-    // ---------------------------------------------------------
-    // 1. Toast Notification Helper
-    // ---------------------------------------------------------
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-msg');
@@ -1299,9 +1274,6 @@
       }, 2800);
     }
 
-    // ---------------------------------------------------------
-    // 2. Copy Contact Helper
-    // ---------------------------------------------------------
     function copyContact(text, successMsg) {
       const tempInput = document.createElement('input');
       tempInput.value = text;
@@ -1316,9 +1288,6 @@
       document.body.removeChild(tempInput);
     }
 
-    // ---------------------------------------------------------
-    // 3. Profile Photo Live Uploader
-    // ---------------------------------------------------------
     const uploadAvatar = document.getElementById('upload-avatar');
     const profilePhoto = document.getElementById('profile-photo');
     if (uploadAvatar && profilePhoto) {
@@ -1335,9 +1304,6 @@
       });
     }
 
-    // ---------------------------------------------------------
-    // 4. Case Study Category Filter
-    // ---------------------------------------------------------
     const filterButtons = document.querySelectorAll('.filter-btn');
     const caseBlocks = document.querySelectorAll('.case-block');
 
@@ -1362,11 +1328,6 @@
       });
     });
 
-    // ---------------------------------------------------------
-    // 5. PLAYLIST — EDITE AQUI OS NOMES, ARTISTAS E ARQUIVOS .MP3
-    //    Se você subir "musica1.mp3" no GitHub, o player toca ele.
-    //    Se o arquivo ainda não existir no GitHub, ele usa o som lo-fi automático!
-    // ---------------------------------------------------------
     const tracks = [
       {
         title: "Velvet Midnight Lounge",
